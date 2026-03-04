@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 休一表现记录表 - 可打印版</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0.5cm;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      background: white;
+      color: #333;
+      padding: 10px;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 297mm;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* 标题 */
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #FF6B6B;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #FF6B6B;
+      margin-bottom: 5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .week-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .week-info span {
+      background: #FFF5F5;
+      padding: 5px 15px;
+      border-radius: 20px;
+      border: 2px solid #FF6B6B;
+    }
+
+    /* 表格样式 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+      font-size: 11px;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    th {
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      color: white;
+      font-weight: bold;
+    }
+
+    .section-header {
+      background: #FFF5F5 !important;
+      color: #FF6B6B !important;
+      font-weight: bold;
+    }
+
+    .task-name {
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .points-cell {
+      font-weight: bold;
+      font-size: 10px;
+    }
+
+    .point-add {
+      color: #4ECDC4;
+    }
+
+    .point-minus {
+      color: #FF6B6B;
+    }
+
+    .check-cell {
+      width: 30px;
+    }
+
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #333;
+      display: inline-block;
+    }
+
+    .score-input {
+      width: 50px;
+      text-align: center;
+      border: 1px dashed #999;
+      font-size: 12px;
+    }
+
+    .daily-total {
+      font-weight: bold;
+      background: #FFF9E6;
+    }
+
+    /* 等级表 */
+    .level-table {
+      font-size: 10px;
+    }
+
+    .level-table th {
+      padding: 4px;
+    }
+
+    .level-table td {
+      padding: 4px;
+    }
+
+    /* 备注区 */
+    .notes-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .notes-box {
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 80px;
+    }
+
+    .notes-box h4 {
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #FF6B6B;
+    }
+
+    .notes-box p {
+      font-size: 10px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 统计区 */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box h4 {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .stat-box .value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #FF6B6B;
+    }
+
+    /* 奖励兑换区 */
+    .rewards-section {
+      margin-top: 15px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .rewards-section h4 {
+      font-size: 12px;
+      color: #FF6B6B;
+      margin-bottom: 8px;
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      font-size: 9px;
+    }
+
+    .reward-item {
+      border: 1px dashed #999;
+      border-radius: 4px;
+      padding: 5px;
+      text-align: center;
+    }
+
+    .reward-item .icon {
+      font-size: 16px;
+    }
+
+    .reward-item .name {
+      margin: 2px 0;
+    }
+
+    .reward-item .cost {
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    /* 打印控制 */
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .page-break {
+        page-break-after: always;
+      }
+    }
+
+    /* 按钮 */
+    .btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      color: white;
+    }
+
+    .btn-print:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-reset {
+      background: #F5F5F5;
+      color: #666;
+    }
+
+    .action-bar {
+      text-align: center;
+      padding: 15px;
+      background: #F8F9FA;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="action-bar no-print">
+    <button class="btn btn-print" onclick="window.print()">🖨️ 打印表格</button>
+    <button class="btn btn-reset" onclick="resetForm()">🔄 重置表单</button>
+  </div>
+
+  <div class="sheet">
+    <!-- 标题 -->
+    <div class="header">
+      <h1>📋 休一表现记录表</h1>
+      <div class="subtitle">晋光小学版 - 从早到晚的好习惯养成</div>
+    </div>
+
+    <div class="week-info">
+      <span>📅 记录周次：第 _____ 周</span>
+      <span>📆 日期范围：_____月_____日 至 _____月_____日</span>
+      <span>👤 记录人：__________</span>
+    </div>
+
+    <!-- 每日任务表 -->
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="width: 80px;">时间段</th>
+          <th rowspan="2" style="width: 180px;">任务项目</th>
+          <th rowspan="2" class="points-cell">分数</th>
+          <th colspan="7">每日记录 (✓表现好 / ✗需改进 / ○未完成)</th>
+          <th rowspan="2" style="width: 50px;">周得分</th>
+        </tr>
+        <tr>
+          <th style="width: 40px;">周一</th>
+          <th style="width: 40px;">周二</th>
+          <th style="width: 40px;">周三</th>
+          <th style="width: 40px;">周四</th>
+          <th style="width: 40px;">周五</th>
+          <th style="width: 40px;">周六</th>
+          <th style="width: 40px;">周日</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 早晨 -->
+        <tr>
+          <td class="section-header" rowspan="5">🌅 早晨</td>
+          <td class="task-name">起床 + 穿衣整理</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">刷牙洗脸</td>
+          <td class="points-cell"><span class="point-add">+2</span>/<span class="point-minus">-2</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">吃早餐</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">检查书包 + 红领巾</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">准时出门</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 上午 -->
+        <tr>
+          <td class="section-header" rowspan="4">🏫 上午</td>
+          <td class="task-name">晨读认真</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">上课专心听讲</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-5</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">课间文明休息</td>
+          <td class="points-cell"><span class="point-add">+2</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">课堂发言积极</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-2</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 中午 -->
+        <tr>
+          <td class="section-header" rowspan="3">🍚 中午</td>
+          <td class="task-name">午餐光盘行动</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">文明用餐</td>
+          <td class="points-cell"><span class="point-add">+2</span>/<span class="point-minus">-2</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">午休安静入睡</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 下午 -->
+        <tr>
+          <td class="section-header" rowspan="3">📚 下午</td>
+          <td class="task-name">下午认真上课</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-5</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">认真完成作业</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">放学排队</td>
+          <td class="points-cell"><span class="point-add">+2</span>/<span class="point-minus">-2</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 放学后 -->
+        <tr>
+          <td class="section-header" rowspan="4">🏠 放学后</td>
+          <td class="task-name">先写作业</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-5</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">字迹工整</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">练琴/练字练习</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-5</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">帮助做家务</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 晚间 -->
+        <tr>
+          <td class="section-header" rowspan="3">🌙 晚间</td>
+          <td class="task-name">准时上床</td>
+          <td class="points-cell"><span class="point-add">+3</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">睡前阅读15分钟</td>
+          <td class="points-cell"><span class="point-add">+5</span>/<span class="point-minus">-3</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">整理明天书包</td>
+          <td class="points-cell"><span class="point-add">+2</span>/<span class="point-minus">-2</span></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+
+        <!-- 特别加分项 -->
+        <tr>
+          <td class="section-header" rowspan="6">🎖️ 特别加分</td>
+          <td class="task-name">红领巾佩戴整齐</td>
+          <td class="points-cell">+3</td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">获得小红花/表扬信</td>
+          <td class="points-cell">+10</td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">班级值日认真</td>
+          <td class="points-cell">+5</td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">运动会/比赛获奖</td>
+          <td class="points-cell">+15</td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">帮助同学</td>
+          <td class="points-cell">+5</td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td><div class="check-box"></div></td>
+          <td class="daily-total"></td>
+        </tr>
+        <tr>
+          <td class="task-name">被评为三好学生</td>
+          <td class="points-cell">+50</td>
+          <td colspan="7" style="text-align: left; padding-left: 10px;">□ 月度/学期评选</td>
+          <td class="daily-total"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 统计区 -->
+    <div class="stats-section">
+      <div class="stat-box">
+        <h4>周总分</h4>
+        <div class="value">_____</div>
+      </div>
+      <div class="stat-box">
+        <h4>完成任务天数</h4>
+        <div class="value">___/7</div>
+      </div>
+      <div class="stat-box">
+        <h4>等级变化</h4>
+        <div class="value">___ → ___</div>
+      </div>
+      <div class="stat-box">
+        <h4>额外奖励</h4>
+        <div class="value">+_____</div>
+      </div>
+    </div>
+
+    <!-- 备注区 -->
+    <div class="notes-section">
+      <div class="notes-box">
+        <h4>📝 本周亮点</h4>
+        <p>____________________________________________<br>____________________________________________<br>____________________________________________</p>
+      </div>
+      <div class="notes-box">
+        <h4>💡 需要改进的地方</h4>
+        <p>____________________________________________<br>____________________________________________<br>____________________________________________</p>
+      </div>
+    </div>
+
+    <!-- 奖励兑换区 -->
+    <div class="rewards-section">
+      <h4>🎁 本周可兑换奖励</h4>
+      <div class="rewards-grid">
+        <div class="reward-item">
+          <div class="icon">⭐</div>
+          <div class="name">贴纸</div>
+          <div class="cost">5分</div>
+        </div>
+        <div class="reward-item">
+          <div class="icon">🍪</div>
+          <div class="name">零食</div>
+          <div class="cost">15分</div>
+        </div>
+        <div class="reward-item">
+          <div class="icon">📺</div>
+          <div class="name">动画30分钟</div>
+          <div class="cost">30分</div>
+        </div>
+        <div class="reward-item">
+          <div class="icon">🛝</div>
+          <div class="name">游乐场</div>
+          <div class="cost">100分</div>
+        </div>
+        <div class="reward-item">
+          <div class="icon">🎁</div>
+          <div class="name">实现愿望</div>
+          <div class="cost">200分</div>
+        </div>
+        <div class="reward-item">
+          <div class="icon">👑</div>
+          <div class="name">超级大奖</div>
+          <div class="cost">500分</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 等级说明 -->
+    <table class="level-table" style="margin-top: 10px;">
+      <thead>
+        <tr>
+          <th>🥉 小豆丁</th>
+          <th>🥈 小萌新</th>
+          <th>🥇 小能手</th>
+          <th>🏅 小明星</th>
+          <th>🌟 小英雄</th>
+          <th>👑 大王/公主</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0-49分</td>
+          <td>50-99分</td>
+          <td>100-149分</td>
+          <td>150-199分</td>
+          <td>200-299分</td>
+          <td>300+分</td>
+        </tr>
+        <tr>
+          <td colspan="2">选择周末一餐</td>
+          <td>额外1小时玩耍</td>
+          <td>周末去游乐园</td>
+          <td>实现一个愿望</td>
+          <td>超级大奖</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // 重置表单
+    function resetForm() {
+      if (confirm('确定要重置表单吗？所有勾选将被清除。')) {
+        document.querySelectorAll('.check-box').forEach(box => {
+          box.innerHTML = '';
+        });
+        document.querySelectorAll('.daily-total').forEach(cell => {
+          cell.textContent = '';
+        });
+      }
+    }
+  </script>
+</body>
+</html>

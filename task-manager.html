@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 休一日常表现管理系统 - 晋光小学版</title>
+  <style>
+    :root {
+      --primary-orange: #FF9F43;
+      --primary-coral: #FF6B6B;
+      --soft-mint: #4ECDC4;
+      --soft-lavender: #A8A4FF;
+      --sky-blue: #74B9FF;
+      --warm-pink: #FF8FB1;
+      --star-gold: #FFD700;
+      --grass-green: #55EFC4;
+      --bg-gradient: linear-gradient(135deg, #FFF5F5 0%, #F0F7FF 50%, #F5FFF5 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe SC', 'PingFang SC', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 头部 */
+    .header {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FFA502 50%, #FFE66D 100%);
+      padding: 30px;
+      border-radius: 24px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 40px rgba(255, 107, 107, 0.3);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* 分数显示 */
+    .score-panel {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+    }
+
+    .score-card.today {
+      background: linear-gradient(135deg, #E8F4FD 0%, #D4E5F7 100%);
+    }
+
+    .score-card.week {
+      background: linear-gradient(135deg, #F0FFF4 0%, #E6FFFA 100%);
+    }
+
+    .score-card.month {
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFE8E8 100%);
+    }
+
+    .score-value {
+      font-size: 48px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .score-label {
+      font-size: 14px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* 等级展示 */
+    .level-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFE5B4 100%);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .current-level {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .level-badge {
+      font-size: 60px;
+    }
+
+    .level-info h3 {
+      font-size: 28px;
+      color: #333;
+    }
+
+    .level-info p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .level-progress {
+      flex: 1;
+      margin: 0 30px;
+    }
+
+    .progress-bar {
+      height: 20px;
+      background: #E8E8E8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FF6B6B, #FFA502, #FFE66D);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-text {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* 等级阶梯 */
+    .level-stairs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .level-step {
+      padding: 15px 10px;
+      border-radius: 12px;
+      text-align: center;
+      background: #F5F5F5;
+      opacity: 0.5;
+      transition: all 0.3s ease;
+    }
+
+    .level-step.active {
+      opacity: 1;
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(255, 165, 2, 0.2);
+    }
+
+    .level-step.current {
+      opacity: 1;
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border: 3px solid #74B9FF;
+      transform: scale(1.08);
+    }
+
+    .level-step.reached {
+      opacity: 1;
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border: 2px solid #4ECDC4;
+    }
+
+    .level-step-icon {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .level-step-name {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-step-range {
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* 时间轴任务 */
+    .timeline-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 24px;
+    }
+
+    .time-block {
+      background: #F8F9FA;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .time-block-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .time-block.morning { background: linear-gradient(135deg, #FF9F43, #FFB366); }
+    .time-block.noon { background: linear-gradient(135deg, #4ECDC4, #6DE0D6); }
+    .time-block.afternoon { background: linear-gradient(135deg, #74B9FF, #9AC8F7); }
+    .time-block.evening { background: linear-gradient(135deg, #A8A4FF, #C4C0FF); }
+    .time-block.night { background: linear-gradient(135deg, #FF6B6B, #FF8F8F); }
+
+    .time-block-icon {
+      font-size: 28px;
+    }
+
+    .time-block-tasks {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 12px 16px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      gap: 15px;
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .task-checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #E0E0E0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .task-checkbox.checked {
+      background: linear-gradient(135deg, #4ECDC4, #44A08D);
+      border-color: #4ECDC4;
+    }
+
+    .task-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .task-name {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .task-points {
+      display: flex;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .point-add {
+      color: #4ECDC4;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .point-minus {
+      color: #FF6B6B;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* 特别加分项 */
+    .bonus-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .bonus-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFE8E8 100%);
+      border-left: 4px solid #FF6B6B;
+    }
+
+    .bonus-card.positive {
+      background: linear-gradient(135deg, #F0FFF4 0%, #E6FFFA 100%);
+      border-left-color: #4ECDC4;
+    }
+
+    .bonus-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .bonus-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .bonus-points {
+      font-size: 14px;
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    .bonus-card.positive .bonus-points {
+      color: #4ECDC4;
+    }
+
+    .bonus-desc {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* 奖励兑换 */
+    .rewards-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .rewards-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .reward-tab {
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      background: #F5F5F5;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .reward-tab.active {
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      color: white;
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .reward-item {
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFE5B4 100%);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .reward-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 165, 2, 0.2);
+    }
+
+    .reward-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .reward-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .reward-cost {
+      font-size: 14px;
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    .reward-claim {
+      margin-top: 10px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(135deg, #4ECDC4, #44A08D);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .reward-claim:hover {
+      transform: scale(1.05);
+    }
+
+    .reward-claim:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 扣分缓冲机制 */
+    .buffer-section {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8F8F 100%);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      color: white;
+    }
+
+    .buffer-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buffer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .buffer-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 16px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .buffer-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .buffer-name {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .buffer-desc {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* 周报/月报 */
+    .report-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 2px solid #F0F0F0;
+    }
+
+    .report-table th {
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      color: white;
+      font-weight: bold;
+    }
+
+    .report-table th:first-child {
+      border-radius: 12px 0 0 0;
+    }
+
+    .report-table th:last-child {
+      border-radius: 0 12px 0 0;
+    }
+
+    .report-table tr:hover td {
+      background: #F8F9FA;
+    }
+
+    .day-score {
+      font-weight: bold;
+    }
+
+    .day-score.positive {
+      color: #4ECDC4;
+    }
+
+    .day-score.negative {
+      color: #FF6B6B;
+    }
+
+    .day-score.zero {
+      color: #888;
+    }
+
+    .week-summary {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .summary-item {
+      padding: 10px;
+    }
+
+    .summary-value {
+      font-size: 36px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* 打印样式 */
+    @media print {
+      body {
+        background: white;
+        padding: 10px;
+      }
+
+      .header {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .score-panel,
+      .level-section,
+      .timeline-section,
+      .bonus-section,
+      .rewards-section,
+      .buffer-section,
+      .report-section {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+
+      .task-checkbox,
+      .reward-claim {
+        display: none;
+      }
+
+      .task-row {
+        border: 1px solid #E0E0E0;
+        box-shadow: none;
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .level-display {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .level-progress {
+        margin: 0;
+        width: 100%;
+      }
+
+      .time-block-header {
+        font-size: 16px;
+      }
+
+      .task-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    /* 统计数字动画 */
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-animate {
+      animation: countUp 0.5s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1>🌟 休一日常表现管理系统</h1>
+      <p>📍 晋光小学版 | 从早到晚的好习惯养成</p>
+    </header>
+
+    <!-- 分数面板 -->
+    <div class="score-panel">
+      <div class="score-card stat-animate">
+        <div class="score-value" id="today-score">100</div>
+        <div class="score-label">今日得分</div>
+      </div>
+      <div class="score-card today stat-animate">
+        <div class="score-value" id="week-score">+25</div>
+        <div class="score-label">本周累计</div>
+      </div>
+      <div class="score-card week stat-animate">
+        <div class="score-value" id="streak-days">3</div>
+        <div class="score-label">连续好表现</div>
+      </div>
+      <div class="score-card month stat-animate">
+        <div class="score-value" id="total-bonus">+50</div>
+        <div class="score-label">额外奖励</div>
+      </div>
+    </div>
+
+    <!-- 等级展示 -->
+    <section class="level-section">
+      <h2 class="section-title">🏆 等级体系</h2>
+      <div class="level-display">
+        <div class="current-level">
+          <div class="level-badge">🥉</div>
+          <div class="level-info">
+            <h3>小豆丁</h3>
+            <p>当前等级</p>
+          </div>
+        </div>
+        <div class="level-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="level-progress" style="width: 45%"></div>
+          </div>
+          <div class="progress-text">距离「小萌新」还差 <strong>25</strong> 分</div>
+        </div>
+      </div>
+      <div class="level-stairs">
+        <div class="level-step reached">
+          <div class="level-step-icon">🥉</div>
+          <div class="level-step-name">小豆丁</div>
+          <div class="level-step-range">0-49分</div>
+        </div>
+        <div class="level-step current">
+          <div class="level-step-icon">🥈</div>
+          <div class="level-step-name">小萌新</div>
+          <div class="level-step-range">50-99分</div>
+        </div>
+        <div class="level-step">
+          <div class="level-step-icon">🥇</div>
+          <div class="level-step-name">小能手</div>
+          <div class="level-step-range">100-149分</div>
+        </div>
+        <div class="level-step">
+          <div class="level-step-icon">🏅</div>
+          <div class="level-step-name">小明星</div>
+          <div class="level-step-range">150-199分</div>
+        </div>
+        <div class="level-step">
+          <div class="level-step-icon">🌟</div>
+          <div class="level-step-name">小英雄</div>
+          <div class="level-step-range">200-299分</div>
+        </div>
+        <div class="level-step">
+          <div class="level-step-icon">👑</div>
+          <div class="level-step-name">大王/公主</div>
+          <div class="level-step-range">300+分</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 时间轴任务 -->
+    <section class="timeline-section">
+      <h2 class="section-title">📋 每日任务时间轴</h2>
+      <div class="timeline">
+        <!-- 早晨 -->
+        <div class="time-block morning">
+          <div class="time-block-header">
+            <span class="time-block-icon">🌅</span>
+            <span>早晨 (6:30-7:30)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">起床 + 穿衣整理</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">刷牙洗脸</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+2 ⭐</span>
+                <span class="point-minus">-2 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">吃早餐</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">检查书包 + 红领巾</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">准时出门</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 上午 -->
+        <div class="time-block">
+          <div class="time-block-header" style="background: linear-gradient(135deg, #FFB366, #FFD93D);">
+            <span class="time-block-icon">🏫</span>
+            <span>上午在校 (8:00-12:00)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">晨读认真</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">上课专心听讲</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-5 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">课间文明休息</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+2 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">课堂发言积极</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-2 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中午 -->
+        <div class="time-block noon">
+          <div class="time-block-header">
+            <span class="time-block-icon">🍚</span>
+            <span>中午 (12:00-14:00)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">午餐光盘行动</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">文明用餐</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+2 ⭐</span>
+                <span class="point-minus">-2 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">午休安静入睡</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下午 -->
+        <div class="time-block afternoon">
+          <div class="time-block-header">
+            <span class="time-block-icon">📚</span>
+            <span>下午在校 (14:30-17:00)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">下午认真上课</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-5 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">认真完成作业</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">放学排队</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+2 ⭐</span>
+                <span class="point-minus">-2 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 放学后 -->
+        <div class="time-block">
+          <div class="time-block-header" style="background: linear-gradient(135deg, #C4C0FF, #A8A4FF);">
+            <span class="time-block-icon">🏠</span>
+            <span>放学后 (17:30-21:00)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">先写作业</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-5 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">字迹工整</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">练琴/练字练习</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-5 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">帮助做家务</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 晚间 -->
+        <div class="time-block night">
+          <div class="time-block-header">
+            <span class="time-block-icon">🌙</span>
+            <span>晚间 (21:00-22:00)</span>
+          </div>
+          <div class="time-block-tasks">
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">准时上床</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+3 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">睡前阅读15分钟</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+5 ⭐</span>
+                <span class="point-minus">-3 ❌</span>
+              </div>
+            </div>
+            <div class="task-row">
+              <div class="task-info">
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <span class="task-name">整理明天书包</span>
+              </div>
+              <div class="task-points">
+                <span class="point-add">+2 ⭐</span>
+                <span class="point-minus">-2 ❌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 晋光小学特别加分项 -->
+    <section class="bonus-section">
+      <h2 class="section-title">🎖️ 晋光小学特别加分项</h2>
+      <div class="bonus-grid">
+        <div class="bonus-card positive">
+          <div class="bonus-icon">🎗️</div>
+          <div class="bonus-name">红领巾佩戴整齐</div>
+          <div class="bonus-points">+3 ⭐</div>
+          <div class="bonus-desc">少先队员荣誉</div>
+        </div>
+        <div class="bonus-card positive">
+          <div class="bonus-icon">🏆</div>
+          <div class="bonus-name">获得小红花/表扬信</div>
+          <div class="bonus-points">+10 ⭐</div>
+          <div class="bonus-desc">来自老师的肯定</div>
+        </div>
+        <div class="bonus-card positive">
+          <div class="bonus-icon">🧹</div>
+          <div class="bonus-name">班级值日认真</div>
+          <div class="bonus-points">+5 ⭐</div>
+          <div class="bonus-desc">责任心培养</div>
+        </div>
+        <div class="bonus-card positive">
+          <div class="bonus-icon">🏅</div>
+          <div class="bonus-name">运动会/比赛获奖</div>
+          <div class="bonus-points">+15 ⭐</div>
+          <div class="bonus-desc">集体荣誉</div>
+        </div>
+        <div class="bonus-card positive">
+          <div class="bonus-icon">🤝</div>
+          <div class="bonus-name">帮助同学</div>
+          <div class="bonus-points">+5 ⭐</div>
+          <div class="bonus-desc">友爱互助</div>
+        </div>
+        <div class="bonus-card positive">
+          <div class="bonus-icon">⭐</div>
+          <div class="bonus-name">三好学生</div>
+          <div class="bonus-points">+50 ⭐</div>
+          <div class="bonus-desc">月度/学期大奖</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 奖励兑换 -->
+    <section class="rewards-section">
+      <h2 class="section-title">🎁 奖励兑换</h2>
+      <div class="rewards-tabs">
+        <button class="reward-tab active">日常小奖励</button>
+        <button class="reward-tab">周末大奖励</button>
+        <button class="reward-tab">月度超级奖</button>
+      </div>
+      <div class="rewards-grid" id="rewards-container">
+        <!-- JS 动态生成 -->
+      </div>
+    </section>
+
+    <!-- 扣分缓冲机制 -->
+    <section class="buffer-section">
+      <h2 class="buffer-title">💡 扣分缓冲机制（重要！）</h2>
+      <div class="buffer-grid">
+        <div class="buffer-item">
+          <div class="buffer-icon">📊</div>
+          <div class="buffer-name">每日上限</div>
+          <div class="buffer-desc">每天最多扣 15 分，不让孩子太沮丧</div>
+        </div>
+        <div class="buffer-item">
+          <div class="buffer-icon">🔥</div>
+          <div class="buffer-name">连续好表现</div>
+          <div class="buffer-desc">连续3天表现好，抵消之前扣的 10 分</div>
+        </div>
+        <div class="buffer-item">
+          <div class="buffer-icon">🙋</div>
+          <div class="buffer-name">主动承认错误</div>
+          <div class="buffer-desc">扣分减半</div>
+        </div>
+        <div class="buffer-item">
+          <div class="buffer-icon">🔧</div>
+          <div class="buffer-name">主动补救</div>
+          <div class="buffer-desc">做了错事但主动补救，可以不扣分</div>
+        </div>
+        <div class="buffer-item">
+          <div class="buffer-icon">🏆</div>
+          <div class="buffer-name">一周0扣分</div>
+          <div class="buffer-desc">额外奖励 20 分！</div>
+        </div>
+        <div class="buffer-item">
+          <div class="buffer-icon">🏥</div>
+          <div class="buffer-name">特殊情况</div>
+          <div class="buffer-desc">生病、考试压力等特殊情况不扣分</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 周报 -->
+    <section class="report-section">
+      <h2 class="section-title">📊 本周表现报告</h2>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>早晨</th>
+            <th>上午</th>
+            <th>中午</th>
+            <th>下午</th>
+            <th>放学后</th>
+            <th>晚间</th>
+            <th>得分</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>周一</td>
+            <td class="day-score positive">+12</td>
+            <td class="day-score positive">+15</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+13</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+66</td>
+          </tr>
+          <tr>
+            <td>周二</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+13</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+61</td>
+          </tr>
+          <tr>
+            <td>周三</td>
+            <td class="day-score positive">+14</td>
+            <td class="day-score positive">+15</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+12</td>
+            <td class="day-score positive">+15</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+74</td>
+          </tr>
+          <tr>
+            <td>周四</td>
+            <td class="day-score positive">+11</td>
+            <td class="day-score positive">+14</td>
+            <td class="day-score positive">+6</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+55</td>
+          </tr>
+          <tr>
+            <td>周五</td>
+            <td class="day-score positive">+13</td>
+            <td class="day-score positive">+15</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+64</td>
+          </tr>
+          <tr>
+            <td>周六</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score zero">-</td>
+            <td class="day-score positive">+6</td>
+            <td class="day-score zero">-</td>
+            <td class="day-score positive">+15</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score positive">+39</td>
+          </tr>
+          <tr>
+            <td>周日</td>
+            <td class="day-score positive">+10</td>
+            <td class="day-score zero">-</td>
+            <td class="day-score positive">+6</td>
+            <td class="day-score zero">-</td>
+            <td class="day-score positive">+12</td>
+            <td class="day-score positive">+8</td>
+            <td class="day-score positive">+36</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="week-summary">
+        <div class="summary-item">
+          <div class="summary-value">+395</div>
+          <div class="summary-label">本周总分</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">7/7</div>
+          <div class="summary-label">完成任务天数</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">+40</div>
+          <div class="summary-label">额外奖励</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value">🥉→🥈</div>
+          <div class="summary-label">等级提升</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 奖励数据
+    const rewards = {
+      daily: [
+        { icon: '⭐', name: '贴纸一张', cost: 5 },
+        { icon: '🍪', name: '选择零食', cost: 15 },
+        { icon: '📺', name: '动画时间30分钟', cost: 30 },
+        { icon: '🎮', name: '游戏时间30分钟', cost: 25 },
+        { icon: '🧸', name: '选择绘本', cost: 20 }
+      ],
+      weekend: [
+        { icon: '🛝', name: '游乐场', cost: 100 },
+        { icon: '🐠', name: '水族馆', cost: 100 },
+        { icon: '🍕', name: '选择餐厅', cost: 50 },
+        { icon: '🎬', name: '看电影', cost: 60 },
+        { icon: '⚽', name: '踢足球', cost: 30 }
+      ],
+      monthly: [
+        { icon: '🎁', name: '实现一个愿望', cost: 200 },
+        { icon: '🧳', name: '周末短途游', cost: 300 },
+        { icon: '👑', name: '超级大奖', cost: 500 },
+        { icon: '📱', name: '心仪玩具', cost: 150 },
+        { icon: '🎨', name: '兴趣班体验', cost: 80 }
+      ]
+    };
+
+    // 渲染奖励
+    function renderRewards(type) {
+      const container = document.getElementById('rewards-container');
+      const currentScore = parseInt(document.getElementById('today-score').textContent);
+      const items = rewards[type] || rewards.daily;
+
+      container.innerHTML = items.map(item => `
+        <div class="reward-item">
+          <div class="reward-icon">${item.icon}</div>
+          <div class="reward-name">${item.name}</div>
+          <div class="reward-cost">${item.cost} 分兑换</div>
+          <button class="reward-claim" ${currentScore < item.cost ? 'disabled' : ''}>
+            ${currentScore >= item.cost ? '立即兑换' : '积分不足'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 切换任务状态
+    function toggleTask(checkbox) {
+      checkbox.classList.toggle('checked');
+      updateScore();
+    }
+
+    // 更新分数
+    function updateScore() {
+      // 这里可以添加分数计算逻辑
+      console.log('Score updated');
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRewards('daily');
+
+      // 奖励标签切换
+      document.querySelectorAll('.reward-tab').forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.reward-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderRewards(['daily', 'weekend', 'monthly'][index]);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

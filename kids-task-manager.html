@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 休一好习惯养成 - 晋光小学版</title>
+  <style>
+    :root {
+      --primary-pink: #FF9A9E;
+      --primary-peach: #FECFEF;
+      --soft-yellow: #FFE66D;
+      --mint-green: #4ECDC4;
+      --sky-blue: #74B9FF;
+      --lavender: #A8A4FF;
+      --warm-orange: #FFB347;
+      --star-gold: #FFD700;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #FFE6FA 0%, #FFF3E0 25%, #E8F6FF 50%, #E6FFFA 75%, #F3E5FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 浮动装饰 */
+    .floating-stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-star {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.3;
+      animation: floatUp 15s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 角色头像区 */
+    .character-area {
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .mascot {
+      font-size: 100px;
+      animation: mascotBounce 2s ease-in-out infinite;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+    }
+
+    .mascot:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+
+    .mascot-speech {
+      background: white;
+      border-radius: 25px;
+      padding: 15px 25px;
+      margin-top: 15px;
+      display: inline-block;
+      max-width: 90%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .mascot-speech::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 10px solid transparent;
+      border-bottom-color: white;
+    }
+
+    .speech-text {
+      font-size: 18px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* 今日心情 */
+    .mood-selector {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .mood-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      font-size: 32px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .mood-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .mood-btn.selected {
+      border-color: var(--mint-green);
+      transform: scale(1.15);
+      box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+    }
+
+    /* 星星墙 */
+    .star-wall {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-radius: 24px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 10px 40px rgba(255, 165, 2, 0.2);
+      text-align: center;
+    }
+
+    .star-count {
+      font-size: 72px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FF6B6B, #FFA502, #FFE66D);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+      50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8)); }
+    }
+
+    .star-label {
+      font-size: 18px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    /* 等级徽章 */
+    .level-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: white;
+      border-radius: 30px;
+      display: inline-flex;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .level-icon {
+      font-size: 36px;
+    }
+
+    .level-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-next {
+      font-size: 13px;
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* 任务卡片区 */
+    .tasks-section {
+      margin: 25px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding: 0 5px;
+    }
+
+    .section-icon {
+      font-size: 36px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .time-badge {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #666;
+      margin-left: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .task-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 3px solid transparent;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-card.morning { border-left: 6px solid var(--warm-orange); }
+    .task-card.noon { border-left: 6px solid var(--mint-green); }
+    .task-card.afternoon { border-left: 6px solid var(--sky-blue); }
+    .task-card.evening { border-left: 6px solid var(--lavender); }
+
+    .task-card.completed {
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border-color: var(--mint-green);
+    }
+
+    .task-card.completed .task-check {
+      background: linear-gradient(135deg, var(--mint-green), #44A08D);
+      border-color: var(--mint-green);
+    }
+
+    .task-check {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      border: 4px solid #E0E0E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: all 0.3s ease;
+      background: white;
+      cursor: pointer;
+    }
+
+    .task-check:hover {
+      border-color: var(--mint-green);
+      transform: scale(1.1);
+    }
+
+    .task-check.completed {
+      border-color: var(--mint-green);
+      background: var(--mint-green);
+    }
+
+    .task-check.completed::after {
+      content: '✓';
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-name {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-hint {
+      font-size: 14px;
+      color: #999;
+    }
+
+    .task-points {
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+      color: #FF8C00;
+    }
+
+    /* 完成弹窗 */
+    .complete-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .complete-overlay.active {
+      display: flex;
+    }
+
+    .complete-modal {
+      background: white;
+      border-radius: 30px;
+      padding: 40px;
+      text-align: center;
+      max-width: 340px;
+      animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .complete-emoji {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounce 0.6s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .complete-title {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .complete-points {
+      font-size: 36px;
+      color: var(--star-gold);
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .complete-encourage {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .complete-btn {
+      background: linear-gradient(135deg, var(--mint-green), #44A08D);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .complete-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(78, 205, 196, 0.5);
+    }
+
+    /* 特别任务区 */
+    .bonus-section {
+      background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+      border-radius: 24px;
+      padding: 25px;
+      margin: 25px 0;
+      border: 3px dashed #FFB4B4;
+    }
+
+    .bonus-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .bonus-title {
+      font-size: 20px;
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    .bonus-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .bonus-card {
+      background: white;
+      border-radius: 16px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .bonus-card:hover {
+      transform: translateY(-3px);
+      border-color: #FFB4B4;
+    }
+
+    .bonus-card.earned {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-color: var(--star-gold);
+    }
+
+    .bonus-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .bonus-name {
+      font-size: 15px;
+      color: #333;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .bonus-points {
+      font-size: 16px;
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    .bonus-card.earned .bonus-points {
+      color: #FF8C00;
+    }
+
+    /* 成就墙 */
+    .achievements-section {
+      background: white;
+      border-radius: 24px;
+      padding: 25px;
+      margin: 25px 0;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .achievement-item {
+      text-align: center;
+      padding: 15px 10px;
+      border-radius: 16px;
+      background: #F5F5F5;
+      transition: all 0.3s ease;
+    }
+
+    .achievement-item.unlocked {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      transform: scale(1.05);
+    }
+
+    .achievement-item.locked {
+      opacity: 0.4;
+    }
+
+    .achievement-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .achievement-name {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .achievement-item.unlocked .achievement-name {
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* 今日总结 */
+    .today-summary {
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border-radius: 24px;
+      padding: 25px;
+      margin: 25px 0;
+      text-align: center;
+    }
+
+    .summary-title {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .stat-item {
+      background: white;
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-icon {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--warm-orange);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* 底部导航 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 15px 20px 25px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 30px 30px 0 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .nav-icon {
+      font-size: 28px;
+    }
+
+    .nav-label {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .nav-btn.active .nav-label {
+      color: #FF8C00;
+      font-weight: bold;
+    }
+
+    /* 底部占位 */
+    .bottom-spacer {
+      height: 100px;
+    }
+
+    /* 打印版 */
+    @media print {
+      body {
+        background: white;
+      }
+
+      .floating-stars,
+      .bottom-nav,
+      .mood-selector {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .task-card,
+      .bonus-card,
+      .achievement-item {
+        border: 1px solid #E0E0E0;
+        box-shadow: none;
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 400px) {
+      .mascot {
+        font-size: 80px;
+      }
+
+      .star-count {
+        font-size: 56px;
+      }
+
+      .task-name {
+        font-size: 18px;
+      }
+
+      .bonus-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 浮动星星装饰 -->
+  <div class="floating-stars" id="floatingStars"></div>
+
+  <div class="container">
+    <!-- 角色区 -->
+    <div class="character-area">
+      <div class="mascot" onclick="changeMascot()">🐻</div>
+      <div class="mascot-speech">
+        <div class="speech-text" id="speechText">早上好呀，休一！今天也要加油哦～</div>
+      </div>
+
+      <!-- 心情选择 -->
+      <div class="mood-selector">
+        <button class="mood-btn selected" onclick="selectMood(this, 'happy')">😊</button>
+        <button class="mood-btn" onclick="selectMood(this, 'excited')">😄</button>
+        <button class="mood-btn" onclick="selectMood(this, 'calm')">😌</button>
+        <button class="mood-btn" onclick="selectMood(this, 'tired')">😴</button>
+      </div>
+    </div>
+
+    <!-- 星星墙 -->
+    <div class="star-wall">
+      <div class="star-count" id="starCount">100</div>
+      <div class="star-label">今日获得星星</div>
+      <div class="level-badge">
+        <span class="level-icon">🥉</span>
+        <span class="level-name">小豆丁</span>
+      </div>
+      <div class="level-next">再得 <strong>25</strong> 分就能升级到「小萌新」啦！</div>
+    </div>
+
+    <!-- 早晨任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🌅</span>
+        <span class="section-title">早晨好习惯</span>
+        <span class="time-badge">⏰ 6:30-7:30</span>
+      </div>
+      <div class="task-cards" id="morningTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 中午任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🍚</span>
+        <span class="section-title">中午好习惯</span>
+        <span class="time-badge">⏰ 12:00-14:00</span>
+      </div>
+      <div class="task-cards" id="noonTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 下午任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">📚</span>
+        <span class="section-title">下午好习惯</span>
+        <span class="time-badge">⏰ 14:30-17:00</span>
+      </div>
+      <div class="task-cards" id="afternoonTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 放学后任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🏠</span>
+        <span class="section-title">放学后好习惯</span>
+        <span class="time-badge">⏰ 17:30-21:00</span>
+      </div>
+      <div class="task-cards" id="eveningTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 特别任务 -->
+    <div class="bonus-section">
+      <div class="bonus-header">
+        <span style="font-size: 28px;">🎖️</span>
+        <span class="bonus-title">晋光小学特别任务</span>
+      </div>
+      <div class="bonus-cards" id="bonusCards">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 成就墙 -->
+    <div class="achievements-section">
+      <div class="section-header">
+        <span class="section-icon">🏆</span>
+        <span class="section-title">我的成就</span>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 今日总结 -->
+    <div class="today-summary">
+      <h3 class="summary-title">📊 今日表现总结</h3>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <div class="stat-icon">✨</div>
+          <div class="stat-value" id="completedCount">5/8</div>
+          <div class="stat-label">已完成任务</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="earnedPoints">+25</div>
+          <div class="stat-label">今日得分</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="streakDays">3</div>
+          <div class="stat-label">连续好表现</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🎁</div>
+          <div class="stat-value" id="bonusEarned">+10</div>
+          <div class="stat-label">特别奖励</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-spacer"></div>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tasks')">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">任务</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('rewards')">
+      <span class="nav-icon">🎁</span>
+      <span class="nav-label">奖励</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('chart')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">统计</span>
+    </button>
+  </nav>
+
+  <!-- 完成弹窗 -->
+  <div class="complete-overlay" id="completeOverlay">
+    <div class="complete-modal">
+      <div class="complete-emoji" id="completeEmoji">🎉</div>
+      <h2 class="complete-title">太棒了！</h2>
+      <div class="complete-points" id="completePoints">+5 ⭐</div>
+      <p class="complete-encourage" id="completeEncourage">你真是个自律的好孩子！</p>
+      <button class="complete-btn" onclick="closeCompleteModal()">谢谢！</button>
+    </div>
+  </div>
+
+  <script>
+    // 任务数据
+    const tasks = {
+      morning: [
+        { id: 1, name: '起床 + 穿衣', icon: '🛏️', points: 3, hint: '准时起床，自己穿衣服' },
+        { id: 2, name: '刷牙洗脸', icon: '🪥', points: 2, hint: '刷够2分钟哦' },
+        { id: 3, name: '吃早餐', icon: '🥣', points: 3, hint: '不挑食，光盘行动' },
+        { id: 4, name: '检查书包', icon: '🎒', points: 3, hint: '带好课本和红领巾' },
+        { id: 5, name: '准时出门', icon: '🚪', points: 3, hint: '高高兴兴去学校' }
+      ],
+      noon: [
+        { id: 6, name: '午餐光盘', icon: '🍚', points: 3, hint: '不浪费粮食' },
+        { id: 7, name: '文明用餐', icon: '🍽️', points: 2, hint: '安静吃饭不说话' },
+        { id: 8, name: '午休睡觉', icon: '😴', points: 3, hint: '安静休息养精神' }
+      ],
+      afternoon: [
+        { id: 9, name: '认真上课', icon: '📖', points: 5, hint: '专心听讲不走神' },
+        { id: 10, name: '完成作业', icon: '✏️', points: 3, hint: '课堂作业认真做' },
+        { id: 11, name: '排队放学', icon: '🚶', points: 2, hint: '排好队伍不乱跑' }
+      ],
+      evening: [
+        { id: 12, name: '先写作业', icon: '📚', points: 5, hint: '回家先写作业' },
+        { id: 13, name: '字迹工整', icon: '✨', points: 3, hint: '写字要认真' },
+        { id: 14, name: '练琴/练字', icon: '🎹', points: 5, hint: '每天练习不能忘' },
+        { id: 15, name: '帮助家务', icon: '🧹', points: 3, hint: '帮爸爸妈妈做事' },
+        { id: 16, name: '准时上床', icon: '🛏️', points: 3, hint: '早睡早起身体好' },
+        { id: 17, name: '睡前阅读', icon: '📖', points: 5, hint: '阅读15分钟' }
+      ]
+    };
+
+    // 特别任务
+    const bonusTasks = [
+      { id: 'b1', name: '红领巾整齐', icon: '🎗️', points: 3, earned: true },
+      { id: 'b2', name: '获得小红花', icon: '🌸', points: 10, earned: false },
+      { id: 'b3', name: '值日认真', icon: '🧹', points: 5, earned: false },
+      { id: 'b4', name: '帮助同学', icon: '🤝', points: 5, earned: false }
+    ];
+
+    // 成就数据
+    const achievements = [
+      { id: 1, icon: '🌟', name: '第一天' },
+      { id: 2, icon: '🔥', name: '连续3天' },
+      { id: 3, icon: '💪', name: '一周全勤' },
+      { id: 4, icon: '⭐', name: '100分' },
+      { id: 5, icon: '🏆', name: '200分' },
+      { id: 6, icon: '👑', name: '300分' },
+      { id: 7, icon: '📖', name: '阅读达人' },
+      { id: 8, icon: '🎹', name: '练习之星' },
+      { id: 9, icon: '🍚', name: '光盘侠' }
+    ];
+
+    // 鼓励语录
+    const encourages = [
+      '你真是个自律的好孩子！',
+      '太厉害了，继续保持！',
+      '休一真棒，爸爸妈妈为你骄傲！',
+      '表现优异，继续加油！',
+      '你做到了！太了不起了！',
+      '自律的你最美/帅！',
+      '每一天都在进步！',
+      '坚持就是胜利！'
+    ];
+
+    // 角色表情
+    const mascotEmojis = ['🐻', '🐰', '🐼', '🐨', '🦊', '🐸', '🐯', '🐷'];
+
+    let currentMascotIndex = 0;
+    let completedTasks = new Set();
+
+    // 初始化
+    function init() {
+      renderTasks();
+      renderBonusTasks();
+      renderAchievements();
+      createFloatingStars();
+      updateSummary();
+    }
+
+    // 渲染任务卡片
+    function renderTasks() {
+      const sections = {
+        morning: document.getElementById('morningTasks'),
+        noon: document.getElementById('noonTasks'),
+        afternoon: document.getElementById('afternoonTasks'),
+        evening: document.getElementById('eveningTasks')
+      };
+
+      Object.entries(tasks).forEach(([time, taskList]) => {
+        sections[time].innerHTML = taskList.map(task => `
+          <div class="task-card ${time} ${completedTasks.has(task.id) ? 'completed' : ''}" data-id="${task.id}">
+            <div class="task-check ${completedTasks.has(task.id) ? 'completed' : ''}"
+                 onclick="toggleTask(${task.id}, ${task.points})"></div>
+            <div class="task-content">
+              <div class="task-name">
+                <span>${task.icon}</span>
+                ${task.name}
+              </div>
+              <div class="task-hint">${task.hint}</div>
+            </div>
+            <div class="task-points">+${task.points}</div>
+          </div>
+        `).join('');
+      });
+    }
+
+    // 渲染特别任务
+    function renderBonusTasks() {
+      const container = document.getElementById('bonusCards');
+      container.innerHTML = bonusTasks.map(task => `
+        <div class="bonus-card ${task.earned ? 'earned' : ''}" onclick="earnBonus('${task.id}', ${task.points})">
+          <div class="bonus-icon">${task.earned ? '✅' : task.icon}</div>
+          <div class="bonus-name">${task.name}</div>
+          <div class="bonus-points">+${task.points} ⭐</div>
+        </div>
+      `).join('');
+    }
+
+    // 渲染成就
+    function renderAchievements() {
+      const container = document.getElementById('achievementsGrid');
+      container.innerHTML = achievements.map((ach, index) => {
+        // 前3个成就默认解锁
+        const unlocked = index < 3;
+        return `
+          <div class="achievement-item ${unlocked ? 'unlocked' : 'locked'}">
+            <div class="achievement-icon">${unlocked ? ach.icon : '🔒'}</div>
+            <div class="achievement-name">${unlocked ? ach.name : '???'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 切换任务状态
+    function toggleTask(taskId, points) {
+      const card = document.querySelector(`.task-card[data-id="${taskId}"]`);
+      const check = card.querySelector('.task-check');
+
+      if (completedTasks.has(taskId)) {
+        // 取消完成
+        completedTasks.delete(taskId);
+        card.classList.remove('completed');
+        check.classList.remove('completed');
+        document.getElementById('starCount').textContent =
+          parseInt(document.getElementById('starCount').textContent) - points;
+      } else {
+        // 完成任务
+        completedTasks.add(taskId);
+        card.classList.add('completed');
+        check.classList.add('completed');
+        showCompleteModal(points);
+      }
+
+      updateSummary();
+    }
+
+    // 获得特别任务奖励
+    function earnBonus(taskId, points) {
+      const task = bonusTasks.find(t => t.id === taskId);
+      if (task && !task.earned) {
+        task.earned = true;
+        renderBonusTasks();
+        showCompleteModal(points);
+      }
+    }
+
+    // 显示完成弹窗
+    function showCompleteModal(points) {
+      const overlay = document.getElementById('completeOverlay');
+      const emoji = document.getElementById('completeEmoji');
+      const pointsEl = document.getElementById('completePoints');
+      const encourage = document.getElementById('completeEncourage');
+
+      // 随机鼓励语录
+      const randomEncourage = encourages[Math.floor(Math.random() * encourages.length)];
+
+      // 随机庆祝表情
+      const celebrationEmojis = ['🎉', '✨', '🌟', '💫', '🏆', '🎊', '🥳'];
+      emoji.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+
+      pointsEl.textContent = `+${points} ⭐`;
+      encourage.textContent = randomEncourage;
+
+      overlay.classList.add('active');
+
+      // 更新星星计数
+      const currentStars = parseInt(document.getElementById('starCount').textContent);
+      animateStarCount(currentStars, currentStars + points);
+
+      // 更新总结
+      updateSummary();
+    }
+
+    // 关闭完成弹窗
+    function closeCompleteModal() {
+      document.getElementById('completeOverlay').classList.remove('active');
+    }
+
+    // 星星计数动画
+    function animateStarCount(from, to) {
+      const duration = 600;
+      const steps = 20;
+      const increment = (to - from) / steps;
+      let current = from;
+      let step = 0;
+
+      const animate = () => {
+        step++;
+        current = from + increment * step;
+        document.getElementById('starCount').textContent = Math.round(current);
+
+        if (step < steps) {
+          requestAnimationFrame(animate);
+        } else {
+          document.getElementById('starCount').textContent = to;
+        }
+      };
+
+      animate();
+    }
+
+    // 更新总结
+    function updateSummary() {
+      const totalTasks = Object.values(tasks).flat().length + bonusTasks.length;
+      const completed = completedTasks.size + bonusTasks.filter(t => t.earned).length;
+
+      document.getElementById('completedCount').textContent = `${completed}/${totalTasks}`;
+
+      // 计算今日得分
+      let totalPoints = 0;
+      completedTasks.forEach(id => {
+        Object.values(tasks).flat().forEach(task => {
+          if (task.id === id) totalPoints += task.points;
+        });
+      });
+      bonusTasks.filter(t => t.earned).forEach(t => totalPoints += t.points);
+
+      document.getElementById('earnedPoints').textContent = `+${totalPoints}`;
+    }
+
+    // 选择心情
+    function selectMood(btn, mood) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      const messages = {
+        happy: '心情好，什么都顺利！',
+        excited: '充满活力的一天！',
+        calm: '平和的心态最棒了！',
+        tired: '累了就休息一下吧～'
+      };
+      document.getElementById('speechText').textContent = messages[mood];
+    }
+
+    // 更换角色
+    function changeMascot() {
+      currentMascotIndex = (currentMascotIndex + 1) % mascotEmojis.length;
+      document.querySelector('.mascot').textContent = mascotEmojis[currentMascotIndex];
+    }
+
+    // 切换标签页
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.closest('.nav-btn').classList.add('active');
+
+      // 滚动到对应区域
+      const sections = {
+        home: document.querySelector('.star-wall'),
+        tasks: document.querySelector('.tasks-section'),
+        rewards: document.querySelector('.bonus-section'),
+        chart: document.querySelector('.today-summary')
+      };
+
+      if (sections[tab]) {
+        sections[tab].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // 创建浮动星星装饰
+    function createFloatingStars() {
+      const container = document.getElementById('floatingStars');
+      const stars = ['⭐', '✨', '🌟', '💫'];
+
+      for (let i = 0; i < 15; i++) {
+        const star = document.createElement('div');
+        star.className = 'floating-star';
+        star.textContent = stars[Math.floor(Math.random() * stars.length)];
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 15}s`;
+        star.style.animationDuration = `${12 + Math.random() * 10}s`;
+        container.appendChild(star);
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

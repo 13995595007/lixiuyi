@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 休一成长日记 - 晋光小学版</title>
+  <style>
+    :root {
+      --morning-gold: #FFD93D;
+      --morning-orange: #FF9F43;
+      --noon-green: #4ECDC4;
+      --afternoon-blue: #74B9FF;
+      --evening-purple: #A8A4FF;
+      --night-pink: #FF9A9E;
+      --star-gold: #FFD700;
+      --success-green: #55EFC4;
+      --coral-red: #FF6B6B;
+      --bg-cream: #FFF9F0;
+      --bg-blue: #F0F7FF;
+      --bg-pink: #FFF0F5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #FFF5E6 0%, #F0F7FF 25%, #F5FFF5 50%, #FFF0F5 75%);
+      min-height: 100vh;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* 浮动装饰 */
+    .decorations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.3;
+      animation: floatUp 20s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 120px;
+    }
+
+    /* ===== 头部：今日概览 ===== */
+    .header-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .date-badge {
+      background: linear-gradient(135deg, var(--morning-gold), var(--morning-orange));
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 15px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(255, 159, 67, 0.3);
+    }
+
+    .weekday-badge {
+      background: linear-gradient(135deg, var(--afternoon-blue), #5A9FD4);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 15px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(116, 185, 255, 0.3);
+    }
+
+    /* 星星墙 */
+    .star-showcase {
+      background: linear-gradient(135deg, #FFF9E6, #FFE8B4);
+      border-radius: 24px;
+      padding: 24px;
+      margin: 15px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .star-showcase::before {
+      content: '✨';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 24px;
+      opacity: 0.5;
+    }
+
+    .star-showcase::after {
+      content: '⭐';
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 24px;
+      opacity: 0.5;
+    }
+
+    .star-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .star-icon {
+      font-size: 56px;
+      animation: starPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); }
+    }
+
+    .star-number {
+      font-size: 56px;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--coral-red), var(--morning-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .star-label {
+      font-size: 16px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    /* 等级徽章 */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 12px 24px;
+      border-radius: 28px;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .level-icon {
+      font-size: 36px;
+    }
+
+    .level-detail {
+      text-align: left;
+    }
+
+    .level-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-progress {
+      font-size: 13px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    .progress-bar {
+      width: 120px;
+      height: 8px;
+      background: #E8E8E8;
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--success-green), var(--morning-orange));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    /* 今日进度 */
+    .today-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 2px dashed #EEE;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--morning-orange);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ===== 时间线任务区块 ===== */
+    .timeline-section {
+      margin-bottom: 22px;
+    }
+
+    .time-block {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .time-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      color: white;
+    }
+
+    .time-header.morning { background: linear-gradient(135deg, var(--morning-gold), var(--morning-orange)); }
+    .time-header.forenoon { background: linear-gradient(135deg, #FFD93D, #FFB347); }
+    .time-header.noon { background: linear-gradient(135deg, var(--noon-green), #44A08D); }
+    .time-header.afternoon { background: linear-gradient(135deg, var(--afternoon-blue), #5A9FD4); }
+    .time-header.evening { background: linear-gradient(135deg, var(--evening-purple), #8B85F6); }
+    .time-header.night { background: linear-gradient(135deg, var(--night-pink), #FF6B8A); }
+    .time-header.bonus { background: linear-gradient(135deg, #FF9A9E, #FFB4B4); }
+
+    .time-icon {
+      font-size: 36px;
+    }
+
+    .time-info {
+      flex: 1;
+    }
+
+    .time-title {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .time-range {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .time-progress {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .time-tasks {
+      padding: 14px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      background: #FAFAFA;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-left: 5px solid transparent;
+    }
+
+    .task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .task-item.morning { border-left-color: var(--morning-orange); }
+    .task-item.forenoon { border-left-color: var(--morning-gold); }
+    .task-item.noon { border-left-color: var(--noon-green); }
+    .task-item.afternoon { border-left-color: var(--afternoon-blue); }
+    .task-item.evening { border-left-color: var(--evening-purple); }
+    .task-item.night { border-left-color: var(--night-pink); }
+
+    .task-item:hover {
+      background: #FFF8F8;
+      transform: translateX(5px);
+    }
+
+    .task-item.completed {
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border-left-color: var(--success-green);
+    }
+
+    .task-check {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      border: 4px solid #E0E0E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .task-check:hover {
+      border-color: var(--success-green);
+      transform: scale(1.08);
+    }
+
+    .task-item.completed .task-check {
+      background: var(--success-green);
+      border-color: var(--success-green);
+    }
+
+    .task-item.completed .task-check::after {
+      content: '✓';
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .task-info {
+      flex: 1;
+    }
+
+    .task-time {
+      font-size: 13px;
+      color: var(--morning-orange);
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .task-name {
+      font-size: 17px;
+      color: #333;
+      line-height: 1.3;
+    }
+
+    .task-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #E8E8E8;
+    }
+
+    .task-item.completed .dot {
+      background: var(--success-green);
+    }
+
+    .task-points {
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+      padding: 6px 14px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--morning-orange);
+    }
+
+    /* ===== 特别加分区 ===== */
+    .bonus-section {
+      background: linear-gradient(135deg, #FFF0F5, #FFE4E8);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
+      border: 3px dashed #FFB4B4;
+    }
+
+    .bonus-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bonus-icon {
+      font-size: 32px;
+    }
+
+    .bonus-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--coral-red);
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .bonus-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .bonus-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .bonus-card.earned {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-color: var(--star-gold);
+    }
+
+    .bonus-card .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .bonus-card .name {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bonus-card .desc {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .bonus-card .points {
+      font-size: 14px;
+      color: var(--coral-red);
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .bonus-card.earned .points {
+      color: var(--morning-orange);
+    }
+
+    /* ===== 关卡系统 ===== */
+    .level-section {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .level-header-icon {
+      font-size: 32px;
+    }
+
+    .level-header-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-stairs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .level-step {
+      background: #F8F9FA;
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+      opacity: 0.5;
+    }
+
+    .level-step.active {
+      opacity: 1;
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(255, 165, 2, 0.2);
+    }
+
+    .level-step.current {
+      opacity: 1;
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border: 3px solid var(--afternoon-blue);
+    }
+
+    .level-step.reached {
+      opacity: 1;
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border: 2px solid var(--success-green);
+    }
+
+    .level-step .icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .level-step .name {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-step .range {
+      font-size: 10px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .level-step .reward {
+      font-size: 10px;
+      color: var(--coral-red);
+      margin-top: 4px;
+      font-weight: bold;
+    }
+
+    /* ===== 关卡奖励弹窗 ===== */
+    .reward-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      backdrop-filter: blur(8px);
+      padding: 20px;
+    }
+
+    .reward-modal.active {
+      display: flex;
+    }
+
+    .reward-content {
+      background: white;
+      border-radius: 32px;
+      padding: 40px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      animation: levelUpPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes levelUpPop {
+      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.1) rotate(3deg); }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    .reward-emoji {
+      font-size: 100px;
+      margin-bottom: 15px;
+      animation: bounce 0.8s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    .reward-title {
+      font-size: 32px;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--coral-red), var(--morning-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .reward-level {
+      font-size: 28px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .reward-gift {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      padding: 20px;
+      border-radius: 20px;
+      margin: 20px 0;
+    }
+
+    .reward-gift-title {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .reward-gift-name {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--coral-red);
+    }
+
+    .reward-btn {
+      background: linear-gradient(135deg, var(--success-green), #44A08D);
+      color: white;
+      border: none;
+      padding: 18px 50px;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(85, 239, 196, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .reward-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(85, 239, 196, 0.5);
+    }
+
+    /* ===== 今日总结 ===== */
+    .summary-card {
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .summary-title {
+      font-size: 22px;
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .summary-item {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .summary-item .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .summary-item .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--morning-orange);
+    }
+
+    .summary-item .label {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ===== 成就墙 ===== */
+    .achievement-section {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .achievement-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .achievement-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .achievement-item {
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 16px;
+      background: #F8F9FA;
+      transition: all 0.3s ease;
+    }
+
+    .achievement-item.unlocked {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      transform: scale(1.03);
+    }
+
+    .achievement-item.locked {
+      opacity: 0.4;
+      filter: grayscale(0.5);
+    }
+
+    .achievement-item .icon {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    .achievement-item .name {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .achievement-item.unlocked .name {
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* ===== 弹窗系统 ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 30px;
+      padding: 35px;
+      text-align: center;
+      max-width: 350px;
+      width: 100%;
+      animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 88px;
+      margin-bottom: 18px;
+      animation: bounce 0.6s ease infinite;
+    }
+
+    .modal-title {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .modal-points {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--star-gold);
+      margin: 18px 0;
+    }
+
+    .modal-message {
+      font-size: 17px;
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, var(--success-green), #44A08D);
+      color: white;
+      border: none;
+      padding: 16px 45px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(85, 239, 196, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== 底部导航 ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 15px 30px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 25px 25px 0 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .nav-icon {
+      font-size: 28px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .nav-btn.active .nav-label {
+      color: var(--morning-orange);
+      font-weight: bold;
+    }
+
+    .bottom-spacer {
+      height: 100px;
+    }
+
+    /* ===== 打印样式 ===== */
+    @media print {
+      .decorations, .bottom-nav, .modal-overlay, .reward-modal, .no-print {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 10px; }
+      .task-item, .bonus-card, .level-step, .achievement-item {
+        border: 1px solid #E0E0E0; box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 浮动装饰 -->
+  <div class="decorations" id="decorations"></div>
+
+  <div class="container">
+    <!-- 头部 -->
+    <div class="header-card">
+      <div class="date-row">
+        <div class="date-badge" id="dateBadge">3月3日</div>
+        <div class="weekday-badge" id="weekdayBadge">周一</div>
+      </div>
+
+      <!-- 星星展示 -->
+      <div class="star-showcase">
+        <div class="star-main">
+          <span class="star-icon">⭐</span>
+          <span class="star-number" id="starCount">100</span>
+        </div>
+        <div class="star-label">当前星星</div>
+
+        <div class="level-badge">
+          <span class="level-icon" id="levelIcon">🥉</span>
+          <div class="level-detail">
+            <div class="level-name" id="levelName">小豆丁</div>
+            <div class="level-progress">
+              <span id="levelNext">再得 25 分升级到「小萌新」</span>
+              <div class="progress-bar">
+                <div class="progress-fill" id="levelProgressBar" style="width: 45%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日进度 -->
+        <div class="today-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="completedCount">0/25</div>
+            <div class="stat-label">已完成任务</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="todayEarned">+0</div>
+            <div class="stat-label">今日得分</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="streakDays">3</div>
+            <div class="stat-label">连续好表现</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 早晨 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header morning">
+          <span class="time-icon">🌅</span>
+          <div class="time-info">
+            <div class="time-title">早晨</div>
+            <div class="time-range">07:15 - 07:45</div>
+          </div>
+          <div class="time-progress" id="morningProgress">0/4</div>
+        </div>
+        <div class="time-tasks" id="morningTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 上午 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header forenoon">
+          <span class="time-icon">🏫</span>
+          <div class="time-info">
+            <div class="time-title">上午</div>
+            <div class="time-range">08:00 上课期间</div>
+          </div>
+          <div class="time-progress" id="forenoonProgress">0/4</div>
+        </div>
+        <div class="time-tasks" id="forenoonTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 中午 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header noon">
+          <span class="time-icon">🍚</span>
+          <div class="time-info">
+            <div class="time-title">中午</div>
+            <div class="time-range">11:50 - 13:55</div>
+          </div>
+          <div class="time-progress" id="noonProgress">0/6</div>
+        </div>
+        <div class="time-tasks" id="noonTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 下午 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header afternoon">
+          <span class="time-icon">📚</span>
+          <div class="time-info">
+            <div class="time-title">下午</div>
+            <div class="time-range">14:10 - 17:50</div>
+          </div>
+          <div class="time-progress" id="afternoonProgress">0/3</div>
+        </div>
+        <div class="time-tasks" id="afternoonTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 放学后 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header evening">
+          <span class="time-icon">🏠</span>
+          <div class="time-info">
+            <div class="time-title">放学后</div>
+            <div class="time-range">18:25 - 19:40</div>
+          </div>
+          <div class="time-progress" id="eveningProgress">0/3</div>
+        </div>
+        <div class="time-tasks" id="eveningTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 晚间 ===== -->
+    <div class="timeline-section">
+      <div class="time-block">
+        <div class="time-header night">
+          <span class="time-icon">🌙</span>
+          <div class="time-info">
+            <div class="time-title">晚间</div>
+            <div class="time-range">21:00 - 21:20</div>
+          </div>
+          <div class="time-progress" id="nightProgress">0/3</div>
+        </div>
+        <div class="time-tasks" id="nightTasks"></div>
+      </div>
+    </div>
+
+    <!-- ===== 特别加分 ===== -->
+    <div class="bonus-section">
+      <div class="bonus-header">
+        <span class="bonus-icon">🎖️</span>
+        <span class="bonus-title">特别加分项</span>
+      </div>
+      <div class="bonus-grid" id="bonusGrid"></div>
+    </div>
+
+    <!-- ===== 关卡系统 ===== -->
+    <div class="level-section">
+      <div class="level-header">
+        <span class="level-header-icon">🏆</span>
+        <span class="level-header-title">我的关卡</span>
+      </div>
+      <div class="level-stairs" id="levelStairs"></div>
+    </div>
+
+    <!-- ===== 成就墙 ===== -->
+    <div class="achievement-section">
+      <div class="achievement-header">
+        <span style="font-size: 32px;">🏅</span>
+        <span class="achievement-title">我的成就</span>
+      </div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </div>
+
+    <!-- ===== 今日总结 ===== -->
+    <div class="summary-card">
+      <h3 class="summary-title">📊 今日表现总结</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="icon">⭐</div>
+          <div class="value" id="totalStars">100</div>
+          <div class="label">当前星星</div>
+        </div>
+        <div class="summary-item">
+          <div class="icon">🎯</div>
+          <div class="value" id="taskProgress">0%</div>
+          <div class="label">完成率</div>
+        </div>
+        <div class="summary-item">
+          <div class="icon">🔥</div>
+          <div class="value" id="streakSummary">3天</div>
+          <div class="label">连续好表现</div>
+        </div>
+        <div class="summary-item">
+          <div class="icon">🎁</div>
+          <div class="value" id="nextReward">小萌新</div>
+          <div class="label">下一关奖励</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-spacer"></div>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('today', this)">
+      <span class="nav-icon">📅</span>
+      <span class="nav-label">今日</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('timeline', this)">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">任务</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('bonus', this)">
+      <span class="nav-icon">🎖️</span>
+      <span class="nav-label">加分</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('levels', this)">
+      <span class="nav-icon">🏆</span>
+      <span class="nav-label">关卡</span>
+    </button>
+  </nav>
+
+  <!-- 完成任务弹窗 -->
+  <div class="modal-overlay" id="completeModal">
+    <div class="modal-content">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <h2 class="modal-title" id="modalTitle">太棒了！</h2>
+      <div class="modal-points" id="modalPoints">+5 ⭐</div>
+      <p class="modal-message" id="modalMessage">你做到了！</p>
+      <button class="modal-btn" onclick="closeModal()">谢谢！</button>
+    </div>
+  </div>
+
+  <!-- 关卡奖励弹窗 -->
+  <div class="reward-modal" id="rewardModal">
+    <div class="reward-content">
+      <div class="reward-emoji" id="rewardEmoji">🎊</div>
+      <h2 class="reward-title">升级啦！</h2>
+      <div class="reward-level">
+        <span id="oldLevelIcon">🥉</span>
+        <span>→</span>
+        <span id="newLevelIcon">🥈</span>
+        <span id="newLevelName" style="font-weight: bold;">小萌新</span>
+      </div>
+      <div class="reward-gift">
+        <div class="reward-gift-title">🎁 解锁奖励</div>
+        <div class="reward-gift-name" id="rewardName">选择周末一餐</div>
+      </div>
+      <button class="reward-btn" onclick="closeRewardModal()">太棒了！</button>
+    </div>
+  </div>
+
+  <script>
+    // ========== 任务数据（精确时间线） ==========
+    const taskData = {
+      morning: [
+        { id: 'm1', time: '07:15', name: '起床 + 穿衣整理', duration: '3分钟', points: 3 },
+        { id: 'm2', time: '07:20', name: '刷牙洗脸', duration: '', points: 2 },
+        { id: 'm3', time: '07:25', name: '吃早餐 + 涂脸D3', duration: '15分钟', points: 4 },
+        { id: 'm4', time: '07:45', name: '准时出门，带水杯，上学不迟到', duration: '', points: 3 }
+      ],
+      forenoon: [
+        { id: 'f1', time: '08:00', name: '晨读认真', duration: '', points: 3 },
+        { id: 'f2', time: '', name: '上课专心听讲', duration: '', points: 5 },
+        { id: 'f3', time: '', name: '课间操认真做', duration: '', points: 3 },
+        { id: 'f4', time: '', name: '课堂发言积极', duration: '', points: 3 }
+      ],
+      noon: [
+        { id: 'n1', time: '11:50', name: '放学准时出校门，带杯子', duration: '', points: 3 },
+        { id: 'n2', time: '12:05', name: '吃午餐', duration: '20分钟', points: 3 },
+        { id: 'n3', time: '12:25', name: '漱口剔牙', duration: '', points: 2 },
+        { id: 'n4', time: '12:30', name: '午休安静入睡', duration: '', points: 3 },
+        { id: 'n5', time: '13:50', name: '起床 + 穿衣整理', duration: '3分钟', points: 2 },
+        { id: 'n6', time: '13:55', name: '中午不迟到', duration: '', points: 2 }
+      ],
+      afternoon: [
+        { id: 'a1', time: '14:10', name: '下午认真上课', duration: '', points: 5 },
+        { id: 'a2', time: '', name: '课堂发言积极', duration: '', points: 3 },
+        { id: 'a3', time: '', name: '认真抄写课后作业，字迹工整', duration: '', points: 5 },
+        { id: 'a4', time: '17:50', name: '准时出校门，收拾好物品', duration: '', points: 3 }
+      ],
+      evening: [
+        { id: 'e1', time: '18:25', name: '跳绳', duration: '500下', points: 5 },
+        { id: 'e2', time: '18:35', name: '吃晚餐', duration: '20分钟', points: 3 },
+        { id: 'e3', time: '19:10', name: '写作业 + 阅读', duration: '60+30分钟', points: 8 }
+      ],
+      night: [
+        { id: 'ni1', time: '21:00', name: '整理明天书包', duration: '', points: 2 },
+        { id: 'ni2', time: '21:10', name: '刷牙洗澡', duration: '', points: 2 },
+        { id: 'ni3', time: '21:20', name: '准时上床', duration: '', points: 3 }
+      ]
+    };
+
+    // 特别加分项
+    const bonusTasks = [
+      { id: 'b1', name: '练习钢琴', icon: '🎹', desc: '每周1小时', points: 15, type: 'weekly' },
+      { id: 'b2', name: '武术基本功', icon: '🥋', desc: '每天坚持', points: 5, type: 'daily' },
+      { id: 'b3', name: '武术课动作到位', icon: '🦁', desc: '每周2次', points: 10, type: 'weekly' },
+      { id: 'b4', name: '帮助同学', icon: '🤝', desc: '友爱互助', points: 5, type: 'daily' },
+      { id: 'b5', name: '帮助做家务', icon: '🧹', desc: '分担家务', points: 3, type: 'daily' },
+      { id: 'b6', name: '班级值日认真', icon: '✨', desc: '责任心', points: 5, type: 'daily' },
+      { id: 'b7', name: '获得学校奖项', icon: '🏆', desc: '荣誉时刻', points: 20, type: 'bonus' }
+    ];
+
+    // 关卡数据
+    const levels = [
+      { id: 0, icon: '🥉', name: '小豆丁', minPoints: 0, maxPoints: 49, reward: '无特权', rewardDesc: '' },
+      { id: 1, icon: '🥈', name: '小萌新', minPoints: 50, maxPoints: 99, reward: '选择周末一餐', rewardDesc: '可以在周末选择自己喜欢的饭菜' },
+      { id: 2, icon: '🥇', name: '小能手', minPoints: 100, maxPoints: 149, reward: '额外1小时玩耍', rewardDesc: '周末可以多玩1小时' },
+      { id: 3, icon: '🏅', name: '小明星', minPoints: 150, maxPoints: 199, reward: '游乐园一日游', rewardDesc: '周末可以去游乐园玩' },
+      { id: 4, icon: '🌟', name: '小英雄', minPoints: 200, maxPoints: 299, reward: '实现一个愿望', rewardDesc: '合理的愿望可以满足一次' },
+      { id: 5, icon: '👑', name: '大王/公主', minPoints: 300, maxPoints: 999, reward: '超级大奖', rewardDesc: '可以是玩具、游玩或特别的体验' }
+    ];
+
+    // 成就数据
+    const achievements = [
+      { id: 1, icon: '🌟', name: '第一天', desc: '完成任务', unlocked: true },
+      { id: 2, icon: '🔥', name: '坚持3天', desc: '连续3天', unlocked: true },
+      { id: 3, icon: '💪', name: '一周全勤', desc: '7天全完成', unlocked: false },
+      { id: 4, icon: '⭐', name: '100分', desc: '累计100分', unlocked: false },
+      { id: 5, icon: '🏆', name: '200分', desc: '累计200分', unlocked: false },
+      { id: 6, icon: '👑', name: '300分', desc: '累计300分', unlocked: false },
+      { id: 7, icon: '🎹', name: '钢琴家', desc: '练琴7天', unlocked: false },
+      { id: 8, icon: '🥋', name: '武术家', desc: '练武7天', unlocked: false },
+      { id: 9, icon: '📚', name: '阅读者', desc: '阅读7天', unlocked: false }
+    ];
+
+    // 鼓励语录
+    const encourages = [
+      '你真是个自律的好孩子！', '太厉害了，继续保持！', '休一真棒！',
+      '表现优异，继续加油！', '你做到了！', '自律的你最美/帅！',
+      '每一天都在进步！', '坚持就是胜利！', '哇！太优秀了！', '你是最棒的！'
+    ];
+
+    // ========== 状态管理 ==========
+    let state = {
+      stars: 100,
+      completedTasks: new Set(),
+      earnedBonuses: new Set(),
+      todayEarned: 0,
+      currentLevel: 0,
+      streak: 3
+    };
+
+    // ========== 初始化 ==========
+    function init() {
+      setDateDisplay();
+      renderAllTasks();
+      renderBonuses();
+      renderLevels();
+      renderAchievements();
+      createDecorations();
+      updateSummary();
+    }
+
+    // ========== 日期显示 ==========
+    function setDateDisplay() {
+      const now = new Date();
+      const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      document.getElementById('dateBadge').textContent = `${months[now.getMonth()]}${now.getDate()}日`;
+      document.getElementById('weekdayBadge').textContent = weekdays[now.getDay()];
+    }
+
+    // ========== 渲染任务 ==========
+    function renderAllTasks() {
+      const sections = {
+        morning: { container: 'morningTasks', progress: 'morningProgress' },
+        forenoon: { container: 'forenoonTasks', progress: 'forenoonProgress' },
+        noon: { container: 'noonTasks', progress: 'noonProgress' },
+        afternoon: { container: 'afternoonTasks', progress: 'afternoonProgress' },
+        evening: { container: 'eveningTasks', progress: 'eveningProgress' },
+        night: { container: 'nightTasks', progress: 'nightProgress' }
+      };
+
+      Object.entries(sections).forEach(([key, { container, progress }]) => {
+        const containerEl = document.getElementById(container);
+        const tasks = taskData[key];
+        containerEl.innerHTML = tasks.map(task => `
+          <div class="task-item ${key} ${state.completedTasks.has(task.id) ? 'completed' : ''}"
+               data-id="${task.id}" onclick="toggleTask('${task.id}', ${task.points}, '${key}')">
+            <div class="task-check ${state.completedTasks.has(task.id) ? 'completed' : ''}"></div>
+            <div class="task-info">
+              <div class="task-time">${task.time || '—'}</div>
+              <div class="task-name">${task.name}</div>
+              ${task.duration ? `<div class="task-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="task-time" style="font-size:11px;color:#999;margin-top:4px">${task.duration}</div>` : ''}
+            </div>
+            <div class="task-points">+${task.points}</div>
+          </div>
+        `).join('');
+        updateProgress(key, progress);
+      });
+    }
+
+    // ========== 更新进度 ==========
+    function updateProgress(key, progressId) {
+      const tasks = taskData[key];
+      const completed = tasks.filter(t => state.completedTasks.has(t.id)).length;
+      document.getElementById(progressId).textContent = `${completed}/${tasks.length}`;
+    }
+
+    // ========== 任务切换 ==========
+    function toggleTask(taskId, points, blockKey) {
+      const progressId = {
+        morning: 'morningProgress', forenoon: 'forenoonProgress', noon: 'noonProgress',
+        afternoon: 'afternoonProgress', evening: 'eveningProgress', night: 'nightProgress'
+      }[blockKey];
+
+      if (state.completedTasks.has(taskId)) {
+        state.completedTasks.delete(taskId);
+        state.stars -= points;
+        state.todayEarned -= points;
+      } else {
+        state.completedTasks.add(taskId);
+        state.stars += points;
+        state.todayEarned += points;
+        showCompleteModal(points);
+      }
+
+      renderAllTasks();
+      updateStars();
+      checkLevelUp();
+      updateSummary();
+    }
+
+    // ========== 特别加分 ==========
+    function renderBonuses() {
+      const grid = document.getElementById('bonusGrid');
+      grid.innerHTML = bonusTasks.map(bonus => `
+        <div class="bonus-card ${state.earnedBonuses.has(bonus.id) ? 'earned' : ''}"
+             onclick="earnBonus('${bonus.id}', ${bonus.points})">
+          <div class="icon">${state.earnedBonuses.has(bonus.id) ? '✅' : bonus.icon}</div>
+          <div class="name">${bonus.name}</div>
+          <div class="desc">${bonus.desc}</div>
+          <div class="points">+${bonus.points} ⭐</div>
+        </div>
+      `).join('');
+    }
+
+    function earnBonus(bonusId, points) {
+      if (!state.earnedBonuses.has(bonusId)) {
+        state.earnedBonuses.add(bonusId);
+        state.stars += points;
+        state.todayEarned += points;
+        renderBonuses();
+        showCompleteModal(points);
+        updateStars();
+        checkLevelUp();
+        updateSummary();
+      }
+    }
+
+    // ========== 关卡系统 ==========
+    function renderLevels() {
+      const stairs = document.getElementById('levelStairs');
+      stairs.innerHTML = levels.map((level, index) => {
+        let className = 'level-step';
+        if (index === state.currentLevel) className += ' current';
+        if (index < state.currentLevel) className += ' reached';
+        if (index === state.currentLevel + 1) className += ' active';
+
+        return `
+          <div class="${className}">
+            <div class="icon">${level.icon}</div>
+            <div class="name">${level.name}</div>
+            <div class="range">${level.minPoints}-${level.maxPoints}分</div>
+            ${index > 0 ? `<div class="reward">${level.reward}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkLevelUp() {
+      for (let i = levels.length - 1; i >= 0; i--) {
+        if (state.stars >= levels[i].minPoints && state.currentLevel < i) {
+          const oldLevel = state.currentLevel;
+          state.currentLevel = i;
+          showLevelUp(oldLevel, i);
+          break;
+        }
+      }
+    }
+
+    function showLevelUp(oldLevel, newLevel) {
+      const oldL = levels[oldLevel];
+      const newL = levels[newLevel];
+
+      document.getElementById('rewardEmoji').textContent = newL.icon;
+      document.getElementById('oldLevelIcon').textContent = oldL.icon;
+      document.getElementById('newLevelIcon').textContent = newL.icon;
+      document.getElementById('newLevelName').textContent = newL.name;
+      document.getElementById('rewardName').textContent = `${newL.reward} - ${newL.rewardDesc}`;
+
+      // 更新关卡显示
+      renderLevels();
+      updateLevelBadge();
+    }
+
+    function updateLevelBadge() {
+      const level = levels[state.currentLevel];
+      const nextLevel = levels[Math.min(state.currentLevel + 1, levels.length - 1)];
+
+      document.getElementById('levelIcon').textContent = level.icon;
+      document.getElementById('levelName').textContent = level.name;
+
+      if (nextLevel && state.currentLevel < levels.length - 1) {
+        const need = nextLevel.minPoints - state.stars;
+        document.getElementById('levelNext').textContent = `再得 ${need} 分升级到「${nextLevel.name}」`;
+        const progress = Math.min(100, ((state.stars - level.minPoints) / (nextLevel.minPoints - level.minPoints)) * 100);
+        document.getElementById('levelProgressBar').style.width = `${progress}%`;
+      } else {
+        document.getElementById('levelNext').textContent = '已到达最高关卡！';
+        document.getElementById('levelProgressBar').style.width = '100%';
+      }
+    }
+
+    // ========== 成就渲染 ==========
+    function renderAchievements() {
+      const grid = document.getElementById('achievementGrid');
+      grid.innerHTML = achievements.map(ach => `
+        <div class="achievement-item ${ach.unlocked ? 'unlocked' : 'locked'}">
+          <div class="icon">${ach.unlocked ? ach.icon : '🔒'}</div>
+          <div class="name">${ach.unlocked ? ach.name : ach.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // ========== 弹窗系统 ==========
+    function showCompleteModal(points) {
+      const modal = document.getElementById('completeModal');
+      const emojis = ['🎉', '✨', '🌟', '💫', '🏆', '🎊', '🥳', '🎈'];
+      document.getElementById('modalEmoji').textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      document.getElementById('modalPoints').textContent = `+${points} ⭐`;
+      document.getElementById('modalMessage').textContent = encourages[Math.floor(Math.random() * encourages.length)];
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('completeModal').classList.remove('active');
+    }
+
+    function closeRewardModal() {
+      document.getElementById('rewardModal').classList.remove('active');
+    }
+
+    // ========== 更新显示 ==========
+    function updateStars() {
+      animateNumber(document.getElementById('starCount'), parseInt(document.getElementById('starCount').textContent), state.stars);
+      updateLevelBadge();
+    }
+
+    function updateSummary() {
+      const totalTasks = Object.values(taskData).flat().length + bonusTasks.length;
+      const completed = state.completedTasks.size + state.earnedBonuses.size;
+
+      document.getElementById('completedCount').textContent = `${completed}/${totalTasks}`;
+      document.getElementById('todayEarned').textContent = `+${state.todayEarned}`;
+      document.getElementById('totalStars').textContent = state.stars;
+      document.getElementById('streakDays').textContent = state.streak;
+      document.getElementById('streakSummary').textContent = `${state.streak}天`;
+
+      const rate = Math.round((state.completedTasks.size / (totalTasks - bonusTasks.length)) * 100);
+      document.getElementById('taskProgress').textContent = `${rate}%`;
+
+      const nextLevel = levels[Math.min(state.currentLevel + 1, levels.length - 1)];
+      document.getElementById('nextReward').textContent = state.currentLevel < levels.length - 1 ? nextLevel.reward : '已满级';
+    }
+
+    function animateNumber(element, from, to) {
+      const duration = 300, steps = 15, increment = (to - from) / steps;
+      let current = from, step = 0;
+      const animate = () => {
+        step++;
+        current = from + increment * step;
+        element.textContent = Math.round(current);
+        if (step < steps) requestAnimationFrame(animate);
+        else element.textContent = to;
+      };
+      animate();
+    }
+
+    // ========== 底部导航 ==========
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = {
+        today: document.querySelector('.header-card'),
+        timeline: document.querySelector('#morningTasks'),
+        bonus: document.querySelector('.bonus-section'),
+        levels: document.querySelector('.level-section')
+      };
+
+      if (sections[tab]) {
+        sections[tab].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ========== 装饰 ==========
+    function createDecorations() {
+      const container = document.getElementById('decorations');
+      const items = ['⭐', '✨', '💫', '🌟', '💖', '🌸'];
+      for (let i = 0; i < 10; i++) {
+        const item = document.createElement('div');
+        item.className = 'floater';
+        item.textContent = items[Math.floor(Math.random() * items.length)];
+        item.style.left = `${Math.random() * 100}%`;
+        item.style.animationDelay = `${Math.random() * 20}s`;
+        container.appendChild(item);
+      }
+    }
+
+    // ========== 启动 ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+      updateLevelBadge();
+    });
+  </script>
+</body>
+</html>

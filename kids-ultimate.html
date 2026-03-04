@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 休一小农场 - 好习惯养成日记</title>
+  <style>
+    :root {
+      --primary-pink: #FF9A9E;
+      --primary-peach: #FECFEF;
+      --soft-yellow: #FFE66D;
+      --mint-green: #4ECDC4;
+      --sky-blue: #74B9FF;
+      --lavender: #A8A4FF;
+      --warm-orange: #FFB347;
+      --star-gold: #FFD700;
+      --coral: #FF6B6B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #FFE6FA 0%, #FFF3E0 25%, #E8F6FF 50%, #E6FFFA 75%, #F3E5FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 浮动装饰 */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.4;
+      animation: floatFloat 20s linear infinite;
+    }
+
+    @keyframes floatFloat {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 120px;
+    }
+
+    /* ===== 头部：宠物展示区 ===== */
+    .pet-header {
+      background: white;
+      border-radius: 30px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pet-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(135deg, #FFE66D33, #FF9A9E33);
+      z-index: 0;
+    }
+
+    /* 宠物进化阶段 */
+    .pet-stage {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pet-avatar {
+      font-size: 100px;
+      animation: petBounce 2s ease-in-out infinite;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+    }
+
+    .pet-avatar:hover {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.05); }
+    }
+
+    .pet-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pet-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFE66D, #FFA502);
+      padding: 8px 20px;
+      border-radius: 25px;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255, 165, 2, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .pet-level-badge .icon {
+      font-size: 28px;
+    }
+
+    .pet-level-badge .name {
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .pet-hint {
+      font-size: 14px;
+      color: #888;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 能量条 */
+    .energy-section {
+      margin-top: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .energy-bar {
+      background: #E8E8E8;
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .energy-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4ECDC4, #44A08D);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .energy-text {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* ===== 今日心情 ===== */
+    .mood-section {
+      background: white;
+      border-radius: 25px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .mood-title {
+      font-size: 16px;
+      color: #888;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .mood-options {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .mood-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      font-size: 32px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .mood-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .mood-btn.selected {
+      border-color: var(--mint-green);
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+    }
+
+    /* ===== 星星/积分墙 ===== */
+    .star-wall {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(255, 165, 2, 0.2);
+    }
+
+    .star-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .star-big {
+      font-size: 64px;
+      animation: starGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes starGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+      50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8)); }
+    }
+
+    .star-count {
+      font-size: 56px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .star-label {
+      font-size: 18px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    /* ===== 任务卡片区 ===== */
+    .tasks-section {
+      margin-bottom: 25px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding: 0 5px;
+    }
+
+    .section-icon {
+      font-size: 36px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .time-badge {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #666;
+      margin-left: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .task-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      cursor: pointer;
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+    }
+
+    .task-card.morning::before { background: var(--warm-orange); }
+    .task-card.noon::before { background: var(--mint-green); }
+    .task-card.afternoon::before { background: var(--sky-blue); }
+    .task-card.evening::before { background: var(--lavender); }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-card.completed {
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border-color: var(--mint-green);
+    }
+
+    .task-card.completed .task-check {
+      background: var(--mint-green);
+      border-color: var(--mint-green);
+    }
+
+    .task-card.completed .task-check::after {
+      content: '✓';
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .task-check {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      border: 4px solid #E0E0E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      transition: all 0.3s ease;
+      background: white;
+      cursor: pointer;
+    }
+
+    .task-check:hover {
+      border-color: var(--mint-green);
+      transform: scale(1.1);
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-name {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-hint {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .task-points {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #FF8C00;
+    }
+
+    /* ===== 今日小目标（冒险入口） ===== */
+    .adventure-section {
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(116, 185, 255, 0.2);
+    }
+
+    .adventure-title {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .daily-goals {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .goal-item {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .goal-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .goal-item.completed {
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border: 2px solid var(--mint-green);
+    }
+
+    .goal-item .icon {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .goal-item .name {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* ===== 成就墙 ===== */
+    .achievements-section {
+      background: white;
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .achievement-item {
+      text-align: center;
+      padding: 15px 8px;
+      border-radius: 18px;
+      background: #F8F9FA;
+      transition: all 0.3s ease;
+    }
+
+    .achievement-item.unlocked {
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 165, 2, 0.2);
+    }
+
+    .achievement-item.locked {
+      opacity: 0.4;
+      filter: grayscale(0.5);
+    }
+
+    .achievement-item .icon {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    .achievement-item .name {
+      font-size: 11px;
+      color: #666;
+      line-height: 1.3;
+    }
+
+    .achievement-item.unlocked .name {
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* ===== 奖励商店 ===== */
+    .shop-section {
+      background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 3px dashed #FFB4B4;
+    }
+
+    .shop-title {
+      font-size: 20px;
+      color: #FF6B6B;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .shop-item {
+      background: white;
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .shop-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .shop-item.affordable {
+      border: 2px solid var(--mint-green);
+    }
+
+    .shop-item.expensive {
+      opacity: 0.6;
+    }
+
+    .shop-item .icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .shop-item .name {
+      font-size: 15px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .shop-item .cost {
+      font-size: 14px;
+      color: #FF6B6B;
+      font-weight: bold;
+    }
+
+    .shop-item.affordable .cost {
+      color: var(--mint-green);
+    }
+
+    .shop-item .btn-claim {
+      margin-top: 10px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(135deg, var(--mint-green), #44A08D);
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .shop-item.affordable .btn-claim:hover {
+      transform: scale(1.05);
+    }
+
+    .shop-item.expensive .btn-claim {
+      background: #E8E8E8;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    /* ===== 今日总结 ===== */
+    .summary-section {
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .summary-title {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--warm-orange);
+    }
+
+    .stat-card .label {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ===== 底部导航 ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 15px 30px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 25px 25px 0 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .nav-icon {
+      font-size: 28px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .nav-btn.active .nav-label {
+      color: #FF8C00;
+      font-weight: bold;
+    }
+
+    /* ===== 弹窗系统 ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 30px;
+      padding: 35px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 90px;
+      margin-bottom: 20px;
+      animation: bounce 0.6s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .modal-title {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .modal-points {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--star-gold);
+      margin: 20px 0;
+    }
+
+    .modal-message {
+      font-size: 17px;
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, var(--mint-green), #44A08D);
+      color: white;
+      border: none;
+      padding: 16px 45px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(78, 205, 196, 0.5);
+    }
+
+    /* ===== 底部占位 ===== */
+    .bottom-spacer {
+      height: 100px;
+    }
+
+    /* ===== 打印样式 ===== */
+    @media print {
+      .floating-bg,
+      .bottom-nav,
+      .mood-section,
+      .nav-btn,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .task-card,
+      .shop-item,
+      .achievement-item {
+        border: 1px solid #E0E0E0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 浮动装饰 -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="container">
+    <!-- 宠物展示区 -->
+    <div class="pet-header">
+      <div class="pet-stage">
+        <div class="pet-avatar" id="petAvatar" onclick="petInteract()">🐻</div>
+        <div class="pet-name" id="petName">小熊贝贝</div>
+        <div class="pet-level-badge">
+          <span class="icon">🥉</span>
+          <span class="name">小豆丁</span>
+        </div>
+        <div class="pet-hint">完成更多任务，让贝贝升级！</div>
+      </div>
+
+      <!-- 能量条 -->
+      <div class="energy-section">
+        <div class="energy-bar">
+          <div class="energy-fill" id="energyFill" style="width: 45%">45%</div>
+        </div>
+        <div class="energy-text">今日能量：<strong id="energyText">45</strong> / 100</div>
+      </div>
+    </div>
+
+    <!-- 心情选择 -->
+    <div class="mood-section">
+      <div class="mood-title">今天心情怎么样？</div>
+      <div class="mood-options">
+        <button class="mood-btn selected" onclick="selectMood(this, 'happy')">😊</button>
+        <button class="mood-btn" onclick="selectMood(this, 'excited')">😄</button>
+        <button class="mood-btn" onclick="selectMood(this, 'calm')">😌</button>
+        <button class="mood-btn" onclick="selectMood(this, 'tired')">😴</button>
+      </div>
+    </div>
+
+    <!-- 星星积分 -->
+    <div class="star-wall">
+      <div class="star-display">
+        <span class="star-big">⭐</span>
+        <span class="star-count" id="starCount">100</span>
+      </div>
+      <div class="star-label">已获得星星</div>
+    </div>
+
+    <!-- 今日冒险目标 -->
+    <div class="adventure-section">
+      <div class="adventure-title">🎯 今日冒险目标</div>
+      <div class="daily-goals">
+        <div class="goal-item completed" onclick="toggleGoal(this)">
+          <div class="icon">🌅</div>
+          <div class="name">早晨任务</div>
+        </div>
+        <div class="goal-item" onclick="toggleGoal(this)">
+          <div class="icon">🍚</div>
+          <div class="name">中午任务</div>
+        </div>
+        <div class="goal-item" onclick="toggleGoal(this)">
+          <div class="icon">📚</div>
+          <div class="name">下午任务</div>
+        </div>
+        <div class="goal-item" onclick="toggleGoal(this)">
+          <div class="icon">🏠</div>
+          <div class="name">放学后</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 早晨任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🌅</span>
+        <span class="section-title">早晨好习惯</span>
+        <span class="time-badge">⏰ 6:30-7:30</span>
+      </div>
+      <div class="task-cards" id="morningTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 中午任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🍚</span>
+        <span class="section-title">中午好习惯</span>
+        <span class="time-badge">⏰ 12:00-14:00</span>
+      </div>
+      <div class="task-cards" id="noonTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 下午任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">📚</span>
+        <span class="section-title">下午好习惯</span>
+        <span class="time-badge">⏰ 14:30-17:00</span>
+      </div>
+      <div class="task-cards" id="afternoonTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 放学后任务 -->
+    <div class="tasks-section">
+      <div class="section-header">
+        <span class="section-icon">🏠</span>
+        <span class="section-title">放学后好习惯</span>
+        <span class="time-badge">⏰ 17:30-21:00</span>
+      </div>
+      <div class="task-cards" id="eveningTasks">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 成就墙 -->
+    <div class="achievements-section">
+      <div class="section-header">
+        <span class="section-icon">🏆</span>
+        <span class="section-title">我的成就</span>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 奖励商店 -->
+    <div class="shop-section">
+      <div class="shop-title">
+        <span>🛍️</span> 奖励商店
+      </div>
+      <div class="shop-items" id="shopItems">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 今日总结 -->
+    <div class="summary-section">
+      <h3 class="summary-title">📊 今日表现总结</h3>
+      <div class="summary-stats">
+        <div class="stat-card">
+          <div class="icon">✅</div>
+          <div class="value" id="completedTasks">0</div>
+          <div class="label">已完成任务</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">⭐</div>
+          <div class="value" id="earnedPoints">0</div>
+          <div class="label">今日得分</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🔥</div>
+          <div class="value" id="streakDays">0</div>
+          <div class="label">连续好表现</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🌟</div>
+          <div class="value" id="levelProgress">0%</div>
+          <div class="label">升级进度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-spacer"></div>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tasks', this)">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">任务</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('shop', this)">
+      <span class="nav-icon">🛍️</span>
+      <span class="nav-label">商店</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('stats', this)">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">统计</span>
+    </button>
+  </nav>
+
+  <!-- 完成弹窗 -->
+  <div class="modal-overlay" id="completeModal">
+    <div class="modal-content">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <h2 class="modal-title" id="modalTitle">太棒了！</h2>
+      <div class="modal-points" id="modalPoints">+5 ⭐</div>
+      <p class="modal-message" id="modalMessage">你完成了任务，真是个自律的好孩子！</p>
+      <button class="modal-btn" onclick="closeModal()">谢谢！</button>
+    </div>
+  </div>
+
+  <script>
+    // ========== 核心数据 ==========
+    const tasks = {
+      morning: [
+        { id: 1, name: '起床 + 穿衣', icon: '🛏️', points: 3, hint: '准时起床，自己穿衣服' },
+        { id: 2, name: '刷牙洗脸', icon: '🪥', points: 2, hint: '刷够2分钟哦' },
+        { id: 3, name: '吃早餐', icon: '🥣', points: 3, hint: '不挑食，光盘行动' },
+        { id: 4, name: '检查书包', icon: '🎒', points: 3, hint: '带好课本和红领巾' },
+        { id: 5, name: '准时出门', icon: '🚪', points: 3, hint: '高高兴兴去学校' }
+      ],
+      noon: [
+        { id: 6, name: '午餐光盘', icon: '🍚', points: 3, hint: '不浪费粮食' },
+        { id: 7, name: '文明用餐', icon: '🍽️', points: 2, hint: '安静吃饭不说话' },
+        { id: 8, name: '午休睡觉', icon: '😴', points: 3, hint: '安静休息养精神' }
+      ],
+      afternoon: [
+        { id: 9, name: '认真上课', icon: '📖', points: 5, hint: '专心听讲不走神' },
+        { id: 10, name: '完成作业', icon: '✏️', points: 3, hint: '课堂作业认真做' },
+        { id: 11, name: '排队放学', icon: '🚶', points: 2, hint: '排好队伍不乱跑' }
+      ],
+      evening: [
+        { id: 12, name: '先写作业', icon: '📚', points: 5, hint: '回家先写作业' },
+        { id: 13, name: '字迹工整', icon: '✨', points: 3, hint: '写字要认真' },
+        { id: 14, name: '练琴/练字', icon: '🎹', points: 5, hint: '每天练习不能忘' },
+        { id: 15, name: '帮助家务', icon: '🧹', points: 3, hint: '帮爸爸妈妈做事' },
+        { id: 16, name: '准时上床', icon: '🛏️', points: 3, hint: '早睡早起身体好' },
+        { id: 17, name: '睡前阅读', icon: '📖', points: 5, hint: '阅读15分钟' }
+      ]
+    };
+
+    const achievements = [
+      { id: 1, icon: '🌟', name: '第一天', desc: '完成任务', unlocked: true },
+      { id: 2, icon: '🔥', name: '坚持3天', desc: '连续3天完成', unlocked: true },
+      { id: 3, icon: '💪', name: '一周全勤', desc: '一周任务全完成', unlocked: false },
+      { id: 4, icon: '⭐', name: '100分', desc: '获得100星星', unlocked: false },
+      { id: 5, icon: '🏆', name: '200分', desc: '获得200星星', unlocked: false },
+      { id: 6, icon: '👑', name: '300分', desc: '获得300星星', unlocked: false },
+      { id: 7, icon: '📖', name: '阅读达人', desc: '阅读7天', unlocked: false },
+      { id: 8, icon: '🎹', name: '练习之星', desc: '练习7天', unlocked: false },
+      { id: 9, icon: '🍚', name: '光盘侠', desc: '光盘7天', unlocked: false }
+    ];
+
+    const shopItems = [
+      { id: 1, icon: '⭐', name: '贴纸一张', cost: 5 },
+      { id: 2, icon: '🍪', name: '选择零食', cost: 15 },
+      { id: 3, icon: '📺', name: '动画30分钟', cost: 30 },
+      { id: 4, icon: '🎮', name: '游戏30分钟', cost: 25 },
+      { id: 5, icon: '🧸', name: '选择绘本', cost: 20 },
+      { id: 6, icon: '🛝', name: '游乐场', cost: 100 },
+      { id: 7, icon: '🎁', name: '实现愿望', cost: 200 },
+      { id: 8, icon: '👑', name: '超级大奖', cost: 500 }
+    ];
+
+    // 宠物数据
+    const petEmojis = ['🐻', '🐰', '🐼', '🐨', '🦊', '🐸', '🐯', '🐷'];
+    const petNames = ['贝贝', '糖糖', '圆圆', '嘟嘟', '皮皮', '跳跳', '威威', '萌萌'];
+    const levelData = [
+      { icon: '🥉', name: '小豆丁', minPoints: 0, bonus: '无特权' },
+      { icon: '🥈', name: '小萌新', minPoints: 50, bonus: '选择周末一餐' },
+      { icon: '🥇', name: '小能手', minPoints: 100, bonus: '额外1小时玩耍' },
+      { icon: '🏅', name: '小明星', minPoints: 150, bonus: '周末去游乐园' },
+      { icon: '🌟', name: '小英雄', minPoints: 200, bonus: '实现一个愿望' },
+      { icon: '👑', name: '大王/公主', minPoints: 300, bonus: '超级大奖' }
+    ];
+
+    const encourages = [
+      '你真是个自律的好孩子！',
+      '太厉害了，继续保持！',
+      '休一真棒，爸爸妈妈为你骄傲！',
+      '表现优异，继续加油！',
+      '你做到了！太了不起了！',
+      '自律的你最美/帅！',
+      '每一天都在进步！',
+      '坚持就是胜利！',
+      '哇！太优秀了！',
+      '你是最棒的！'
+    ];
+
+    // ========== 状态管理 ==========
+    let state = {
+      stars: 100,
+      energy: 45,
+      completedTasks: new Set(),
+      petIndex: 0,
+      level: 0,
+      totalEarned: 0
+    };
+
+    // ========== 初始化 ==========
+    function init() {
+      renderAllTasks();
+      renderAchievements();
+      renderShop();
+      createFloatingDecorations();
+      updateSummary();
+    }
+
+    // ========== 渲染任务 ==========
+    function renderAllTasks() {
+      const sections = {
+        morning: document.getElementById('morningTasks'),
+        noon: document.getElementById('noonTasks'),
+        afternoon: document.getElementById('afternoonTasks'),
+        evening: document.getElementById('eveningTasks')
+      };
+
+      Object.entries(tasks).forEach(([time, taskList]) => {
+        sections[time].innerHTML = taskList.map(task => `
+          <div class="task-card ${time} ${state.completedTasks.has(task.id) ? 'completed' : ''}" data-id="${task.id}">
+            <div class="task-check ${state.completedTasks.has(task.id) ? 'completed' : ''}"
+                 onclick="toggleTask(${task.id}, ${task.points})"></div>
+            <div class="task-content">
+              <div class="task-name">
+                <span>${task.icon}</span>
+                ${task.name}
+              </div>
+              <div class="task-hint">${task.hint}</div>
+            </div>
+            <div class="task-points">+${task.points}</div>
+          </div>
+        `).join('');
+      });
+    }
+
+    // ========== 任务切换 ==========
+    function toggleTask(taskId, points) {
+      const taskList = Object.values(tasks).flat();
+      const task = taskList.find(t => t.id === taskId);
+
+      if (!task) return;
+
+      if (state.completedTasks.has(taskId)) {
+        // 取消完成
+        state.completedTasks.delete(taskId);
+        state.stars -= points;
+        state.energy = Math.max(0, state.energy - 5);
+      } else {
+        // 完成任务
+        state.completedTasks.add(taskId);
+        state.stars += points;
+        state.totalEarned += points;
+        state.energy = Math.min(100, state.energy + 10);
+        showCompleteModal(points);
+      }
+
+      renderAllTasks();
+      updateEnergyBar();
+      updateStars();
+      updateSummary();
+      checkLevelUp();
+    }
+
+    // ========== 成就渲染 ==========
+    function renderAchievements() {
+      const grid = document.getElementById('achievementsGrid');
+      grid.innerHTML = achievements.map(ach => `
+        <div class="achievement-item ${ach.unlocked ? 'unlocked' : 'locked'}">
+          <div class="icon">${ach.unlocked ? ach.icon : '🔒'}</div>
+          <div class="name">${ach.unlocked ? ach.name : ach.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // ========== 商店渲染 ==========
+    function renderShop() {
+      const container = document.getElementById('shopItems');
+      container.innerHTML = shopItems.map(item => `
+        <div class="shop-item ${state.stars >= item.cost ? 'affordable' : 'expensive'}" onclick="buyItem(${item.id})">
+          <div class="icon">${item.icon}</div>
+          <div class="name">${item.name}</div>
+          <div class="cost">${item.cost} ⭐</div>
+          <button class="btn-claim" ${state.stars < item.cost ? 'disabled' : ''}>
+            ${state.stars >= item.cost ? '兑换' : '不够'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ========== 购买物品 ==========
+    function buyItem(itemId) {
+      const item = shopItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (state.stars >= item.cost) {
+        state.stars -= item.cost;
+        updateStars();
+        renderShop();
+        showBuySuccess(item);
+      } else {
+        alert('星星不够哦，继续完成任务吧！');
+      }
+    }
+
+    // ========== 弹窗系统 ==========
+    function showCompleteModal(points) {
+      const modal = document.getElementById('completeModal');
+      const emoji = document.getElementById('modalEmoji');
+      const pointsEl = document.getElementById('modalPoints');
+      const message = document.getElementById('modalMessage');
+
+      const celebrationEmojis = ['🎉', '✨', '🌟', '💫', '🏆', '🎊', '🥳', '🎈'];
+      emoji.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+
+      pointsEl.textContent = `+${points} ⭐`;
+      message.textContent = encourages[Math.floor(Math.random() * encourages.length)];
+
+      modal.classList.add('active');
+    }
+
+    function showBuySuccess(item) {
+      const modal = document.getElementById('completeModal');
+      document.getElementById('modalEmoji').textContent = item.icon;
+      document.getElementById('modalTitle').textContent = '兑换成功！';
+      document.getElementById('modalPoints').textContent = `-${item.cost} ⭐`;
+      document.getElementById('modalMessage').textContent = `你兑换了 ${item.name}！真棒！`;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('completeModal').classList.remove('active');
+    }
+
+    // ========== 更新显示 ==========
+    function updateStars() {
+      const starCount = document.getElementById('starCount');
+      animateNumber(starCount, parseInt(starCount.textContent), state.stars);
+    }
+
+    function updateEnergyBar() {
+      const fill = document.getElementById('energyFill');
+      const text = document.getElementById('energyText');
+      fill.style.width = `${state.energy}%`;
+      fill.textContent = `${state.energy}%`;
+      text.textContent = state.energy;
+    }
+
+    function updateSummary() {
+      const totalTasks = Object.values(tasks).flat().length;
+      document.getElementById('completedTasks').textContent =
+        `${state.completedTasks.size}/${totalTasks}`;
+      document.getElementById('earnedPoints').textContent = `+${state.totalEarned}`;
+
+      // 计算升级进度
+      const currentLevel = levelData[state.level];
+      const nextLevel = levelData[Math.min(state.level + 1, levelData.length - 1)];
+      if (nextLevel) {
+        const progress = Math.min(100, Math.round((state.stars - currentLevel.minPoints) /
+          (nextLevel.minPoints - currentLevel.minPoints) * 100));
+        document.getElementById('levelProgress').textContent = `${progress}%`;
+      }
+    }
+
+    function checkLevelUp() {
+      for (let i = levelData.length - 1; i >= 0; i--) {
+        if (state.stars >= levelData[i].minPoints && state.level < i) {
+          state.level = i;
+          showLevelUp(i);
+          break;
+        }
+      }
+    }
+
+    function showLevelUp(levelIndex) {
+      const level = levelData[levelIndex];
+      document.getElementById('petAvatar').textContent = petEmojis[state.petIndex];
+      document.querySelector('.pet-level-badge').innerHTML = `
+        <span class="icon">${level.icon}</span>
+        <span class="name">${level.name}</span>
+      `;
+      document.getElementById('petName').textContent = `小${petNames[state.petIndex]} ${level.name}`;
+
+      // 升级弹窗
+      showCompleteModal(0);
+      document.getElementById('modalEmoji').textContent = level.icon;
+      document.getElementById('modalTitle').textContent = '🎊 升级啦！';
+      document.getElementById('modalPoints').textContent = `${level.name}`;
+      document.getElementById('modalMessage').textContent = `恭喜你升级为「${level.name}」！获得特权：${level.bonus}`;
+    }
+
+    // ========== 数字动画 ==========
+    function animateNumber(element, from, to) {
+      const duration = 300;
+      const steps = 15;
+      const increment = (to - from) / steps;
+      let current = from;
+      let step = 0;
+
+      const animate = () => {
+        step++;
+        current = from + increment * step;
+        element.textContent = Math.round(current);
+
+        if (step < steps) {
+          requestAnimationFrame(animate);
+        } else {
+          element.textContent = to;
+        }
+      };
+
+      animate();
+    }
+
+    // ========== 心情选择 ==========
+    function selectMood(btn, mood) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      const messages = {
+        happy: '心情好，什么都顺利！今天也要加油哦～',
+        excited: '充满活力的一天！让我们开始冒险吧！',
+        calm: '平和的心态最棒了！稳住，我们能赢！',
+        tired: '累了就休息一下吧～但还是要完成小任务哦！'
+      };
+      document.querySelector('.mood-section .mood-title').textContent = messages[mood];
+    }
+
+    // ========== 宠物互动 ==========
+    function petInteract() {
+      state.petIndex = (state.petIndex + 1) % petEmojis.length;
+      const avatar = document.getElementById('petAvatar');
+      avatar.style.transform = 'scale(0) rotate(180deg)';
+      setTimeout(() => {
+        avatar.textContent = petEmojis[state.petIndex];
+        avatar.style.transform = 'scale(1) rotate(0deg)';
+      }, 200);
+    }
+
+    // ========== 冒险目标切换 ==========
+    function toggleGoal(element) {
+      element.classList.toggle('completed');
+    }
+
+    // ========== 底部导航 ==========
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = {
+        home: document.querySelector('.pet-header'),
+        tasks: document.querySelector('#morningTasks'),
+        shop: document.querySelector('.shop-section'),
+        stats: document.querySelector('.summary-section')
+      };
+
+      if (sections[tab]) {
+        sections[tab].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ========== 浮动装饰 ==========
+    function createFloatingDecorations() {
+      const container = document.getElementById('floatingBg');
+      const items = ['⭐', '✨', '💫', '🌟', '💖', '🌸', '🍀', '🎀'];
+
+      for (let i = 0; i < 12; i++) {
+        const item = document.createElement('div');
+        item.className = 'floating-item';
+        item.textContent = items[Math.floor(Math.random() * items.length)];
+        item.style.left = `${Math.random() * 100}%`;
+        item.style.animationDelay = `${Math.random() * 20}s`;
+        item.style.animationDuration = `${15 + Math.random() * 10}s`;
+        container.appendChild(item);
+      }
+    }
+
+    // ========== 启动 ==========
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

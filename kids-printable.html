@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 休一好习惯打卡表 - 打印版</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0.8cm;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Microsoft YaHei', sans-serif;
+      background: white;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* 打印时每页 */
+    @media print {
+      body {
+        font-size: 12px;
+      }
+
+      .page {
+        page-break-after: always;
+        max-width: 100%;
+      }
+
+      .page:last-child {
+        page-break-after: avoid;
+      }
+    }
+
+    /* 标题区 */
+    .header {
+      text-align: center;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-bottom: 3px dashed #FFB4B4;
+      background: linear-gradient(135deg, #FFF5F5, #FFF9E6);
+      border-radius: 15px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #FF6B6B;
+      margin-bottom: 5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: #888;
+    }
+
+    .week-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 20px;
+      background: white;
+      border-radius: 25px;
+      border: 2px solid #FFB4B4;
+      font-size: 14px;
+    }
+
+    .week-badge span {
+      font-weight: bold;
+      color: #FF6B6B;
+    }
+
+    /* 角色鼓励语 */
+    .mascot-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+      border-radius: 20px;
+    }
+
+    .mascot {
+      font-size: 60px;
+    }
+
+    .speech {
+      background: white;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      color: #666;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .speech::before {
+      content: '';
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 10px solid transparent;
+      border-right-color: white;
+    }
+
+    /* 星星积分牌 */
+    .score-badge {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 15px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-radius: 20px;
+    }
+
+    .score-item {
+      text-align: center;
+    }
+
+    .score-item .icon {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .score-item .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #FF8C00;
+    }
+
+    .score-item .label {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* 等级展示 */
+    .level-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 12px;
+      background: white;
+      border-radius: 30px;
+      border: 3px solid #FFE5B4;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .level-icon {
+      font-size: 40px;
+    }
+
+    .level-info {
+      text-align: left;
+    }
+
+    .level-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .level-hint {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* 任务列表 */
+    .task-section {
+      margin-bottom: 15px;
+      page-break-inside: avoid;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .section-header.morning { background: linear-gradient(135deg, #FFB347, #FFA502); }
+    .section-header.noon { background: linear-gradient(135deg, #4ECDC4, #44A08D); }
+    .section-header.afternoon { background: linear-gradient(135deg, #74B9FF, #5A9FD4); }
+    .section-header.evening { background: linear-gradient(135deg, #A8A4FF, #8B85F6); }
+
+    .section-icon {
+      font-size: 32px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .time-badge {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+    }
+
+    .task-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      background: white;
+      border-radius: 15px;
+      border: 2px solid #F0F0F0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .task-item:hover {
+      border-color: #FFB4B4;
+    }
+
+    .task-checkbox {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border: 4px solid #E0E0E0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+    }
+
+    .task-checkbox:hover {
+      border-color: #4ECDC4;
+      transform: scale(1.05);
+    }
+
+    .task-checkbox.checked {
+      border-color: #4ECDC4;
+      background: #4ECDC4;
+    }
+
+    .task-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .task-info {
+      flex: 1;
+    }
+
+    .task-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .task-points {
+      padding: 6px 14px;
+      background: linear-gradient(135deg, #FFF5E6, #FFE5B4);
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #FF8C00;
+    }
+
+    /* 特别任务区 */
+    .bonus-section {
+      background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+      border: 3px dashed #FFB4B4;
+      border-radius: 20px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .bonus-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bonus-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #FF6B6B;
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .bonus-item {
+      background: white;
+      border-radius: 15px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bonus-item.earned {
+      border-color: var(--star-gold, #FFD700);
+      background: #FFF9E6;
+    }
+
+    .bonus-icon {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .bonus-name {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bonus-points {
+      font-size: 12px;
+      color: #FF6B6B;
+      margin-top: 3px;
+    }
+
+    /* 今日总结区 */
+    .summary-box {
+      background: linear-gradient(135deg, #E8F4FD, #D4E5F7);
+      border-radius: 20px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .summary-title {
+      text-align: center;
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      background: white;
+      border-radius: 15px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .summary-icon {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .summary-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FF8C00;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* 备注区 */
+    .notes-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .note-box {
+      border: 3px dashed #E0E0E0;
+      border-radius: 15px;
+      padding: 12px;
+      min-height: 80px;
+    }
+
+    .note-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #FF6B6B;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-lines {
+      border-bottom: 1px dashed #DDD;
+      height: 20px;
+      margin-top: 5px;
+    }
+
+    /* 等级表 */
+    .level-table {
+      margin-top: 15px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px solid #E0E0E0;
+    }
+
+    .level-table th {
+      background: linear-gradient(135deg, #FFB347, #FFA502);
+      color: white;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .level-table td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #EEE;
+      font-size: 12px;
+    }
+
+    .level-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 底部鼓励 */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+      border-radius: 15px;
+    }
+
+    .footer-emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font-size: 16px;
+      color: #666;
+    }
+
+    /* 操作按钮 */
+    .actions {
+      text-align: center;
+      padding: 15px;
+      background: #F8F9FA;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #FF6B6B, #FFA502);
+      color: white;
+    }
+
+    .btn-print:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-reset {
+      background: #E8E8E8;
+      color: #666;
+    }
+
+    /* 打印控制 */
+    @media print {
+      .actions {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .task-checkbox {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .bonus-item.earned {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions no-print">
+    <button class="btn btn-print" onclick="window.print()">🖨️ 打印打卡表</button>
+    <button class="btn btn-reset" onclick="resetChecks()">🔄 重置勾选</button>
+    <button class="btn btn-reset" onclick="generateNew()">📅 新一周</button>
+  </div>
+
+  <div class="page">
+    <!-- 标题 -->
+    <div class="header">
+      <h1>🌟 休一好习惯打卡表</h1>
+      <div class="subtitle">晋光小学 · 从早到晚的好习惯养成</div>
+      <div class="week-badge">
+        📅 第 <span>____</span> 周 &nbsp;|&nbsp;
+        📆 <span>____</span>月<span>__</span>日 至 <span>____</span>月<span>__</span>日
+      </div>
+    </div>
+
+    <!-- 角色鼓励 -->
+    <div class="mascot-area">
+      <div class="mascot">🐻</div>
+      <div class="speech">今天也要加油哦！完成所有任务就能得到星星啦～⭐</div>
+    </div>
+
+    <!-- 积分牌 -->
+    <div class="score-badge">
+      <div class="score-item">
+        <div class="icon">⭐</div>
+        <div class="value" style="font-size: 36px;">_____</div>
+        <div class="label">今日星星</div>
+      </div>
+      <div class="score-item">
+        <div class="icon">🔥</div>
+        <div class="value">___</div>
+        <div class="label">连续好表现</div>
+      </div>
+      <div class="score-item">
+        <div class="icon">📊</div>
+        <div class="value">___/__</div>
+        <div class="label">完成/任务</div>
+      </div>
+    </div>
+
+    <!-- 等级 -->
+    <div class="level-display">
+      <div class="level-icon">🥉</div>
+      <div class="level-info">
+        <div class="level-name">小豆丁</div>
+        <div class="level-hint">再得 ___ 分升级到「小萌新」</div>
+      </div>
+    </div>
+
+    <!-- 早晨任务 -->
+    <div class="task-section">
+      <div class="section-header morning">
+        <span class="section-icon">🌅</span>
+        <span class="section-title">早晨好习惯</span>
+        <span class="time-badge">⏰ 6:30-7:30</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🛏️</span> 起床 + 穿衣</div>
+            <div class="task-hint">准时起床，自己穿衣服</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🪥</span> 刷牙洗脸</div>
+            <div class="task-hint">刷够2分钟哦</div>
+          </div>
+          <div class="task-points">+2</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🥣</span> 吃早餐</div>
+            <div class="task-hint">不挑食，光盘行动</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🎒</span> 检查书包 + 红领巾</div>
+            <div class="task-hint">带好课本和红领巾</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🚪</span> 准时出门</div>
+            <div class="task-hint">高高兴兴去学校</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中午任务 -->
+    <div class="task-section">
+      <div class="section-header noon">
+        <span class="section-icon">🍚</span>
+        <span class="section-title">中午好习惯</span>
+        <span class="time-badge">⏰ 12:00-14:00</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🍚</span> 午餐光盘</div>
+            <div class="task-hint">不浪费粮食</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🍽️</span> 文明用餐</div>
+            <div class="task-hint">安静吃饭不说话</div>
+          </div>
+          <div class="task-points">+2</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>😴</span> 午休睡觉</div>
+            <div class="task-hint">安静休息养精神</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下午任务 -->
+    <div class="task-section">
+      <div class="section-header afternoon">
+        <span class="section-icon">📚</span>
+        <span class="section-title">下午好习惯</span>
+        <span class="time-badge">⏰ 14:30-17:00</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>📖</span> 认真上课</div>
+            <div class="task-hint">专心听讲不走神</div>
+          </div>
+          <div class="task-points">+5</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>✏️</span> 完成作业</div>
+            <div class="task-hint">课堂作业认真做</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🚶</span> 排队放学</div>
+            <div class="task-hint">排好队伍不乱跑</div>
+          </div>
+          <div class="task-points">+2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 放学后任务 -->
+    <div class="task-section">
+      <div class="section-header evening">
+        <span class="section-icon">🏠</span>
+        <span class="section-title">放学后好习惯</span>
+        <span class="time-badge">⏰ 17:30-21:00</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>📚</span> 先写作业</div>
+            <div class="task-hint">回家先写作业</div>
+          </div>
+          <div class="task-points">+5</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>✨</span> 字迹工整</div>
+            <div class="task-hint">写字要认真</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🎹</span> 练琴/练字</div>
+            <div class="task-hint">每天练习不能忘</div>
+          </div>
+          <div class="task-points">+5</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🧹</span> 帮助家务</div>
+            <div class="task-hint">帮爸爸妈妈做事</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>🛏️</span> 准时上床</div>
+            <div class="task-hint">早睡早起身体好</div>
+          </div>
+          <div class="task-points">+3</div>
+        </div>
+        <div class="task-item">
+          <div class="task-checkbox" onclick="toggle(this)"></div>
+          <div class="task-info">
+            <div class="task-name"><span>📖</span> 睡前阅读</div>
+            <div class="task-hint">阅读15分钟</div>
+          </div>
+          <div class="task-points">+5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 特别任务 -->
+    <div class="bonus-section">
+      <div class="bonus-header">
+        <span style="font-size: 28px;">🎖️</span>
+        <span class="bonus-title">晋光小学特别任务（额外加分）</span>
+      </div>
+      <div class="bonus-grid">
+        <div class="bonus-item earned">
+          <div class="bonus-icon">✅</div>
+          <div class="bonus-name">红领巾整齐</div>
+          <div class="bonus-points">+3</div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">🌸</div>
+          <div class="bonus-name">获得小红花</div>
+          <div class="bonus-points">+10</div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">🧹</div>
+          <div class="bonus-name">值日认真</div>
+          <div class="bonus-points">+5</div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">🤝</div>
+          <div class="bonus-name">帮助同学</div>
+          <div class="bonus-points">+5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今日总结 -->
+    <div class="summary-box">
+      <h3 class="summary-title">📊 今日表现总结</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-icon">⭐</div>
+          <div class="summary-value">_____</div>
+          <div class="summary-label">今日得分</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-icon">🎉</div>
+          <div class="summary-value">_____</div>
+          <div class="summary-label">完成任务</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-icon">🔥</div>
+          <div class="summary-value">_____</div>
+          <div class="summary-label">连续好表现</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-icon">🎁</div>
+          <div class="summary-value">_____</div>
+          <div class="summary-label">额外奖励</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 备注区 -->
+    <div class="notes-area">
+      <div class="note-box">
+        <div class="note-title">📝 本日亮点</div>
+        <div style="font-size: 13px; color: #666; margin-top: 5px;">_________________________________</div>
+        <div style="font-size: 13px; color: #666;">_________________________________</div>
+        <div style="font-size: 13px; color: #666;">_________________________________</div>
+      </div>
+      <div class="note-box">
+        <div class="note-title">💡 需要加油</div>
+        <div style="font-size: 13px; color: #666; margin-top: 5px;">_________________________________</div>
+        <div style="font-size: 13px; color: #666;">_________________________________</div>
+        <div style="font-size: 13px; color: #666;">_________________________________</div>
+      </div>
+    </div>
+
+    <!-- 等级表 -->
+    <table class="level-table">
+      <thead>
+        <tr>
+          <th>🥉 小豆丁</th>
+          <th>🥈 小萌新</th>
+          <th>🥇 小能手</th>
+          <th>🏅 小明星</th>
+          <th>🌟 小英雄</th>
+          <th>👑 大王/公主</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0-49分</td>
+          <td>50-99分</td>
+          <td>100-149分</td>
+          <td>150-199分</td>
+          <td>200-299分</td>
+          <td>300+分</td>
+        </tr>
+        <tr>
+          <td colspan="2">选择周末一餐</td>
+          <td>额外1小时玩耍</td>
+          <td>周末去游乐园</td>
+          <td>实现一个愿望</td>
+          <td>超级大奖</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 底部鼓励 -->
+    <div class="footer">
+      <div class="footer-emoji">💪</div>
+      <div class="footer-text">坚持就是胜利！每天进步一点点，成为更好的自己！</div>
+    </div>
+  </div>
+
+  <script>
+    // 切换勾选状态
+    function toggle(checkbox) {
+      checkbox.classList.toggle('checked');
+    }
+
+    // 重置所有勾选
+    function resetChecks() {
+      if (confirm('确定要清除所有勾选吗？')) {
+        document.querySelectorAll('.task-checkbox').forEach(cb => {
+          cb.classList.remove('checked');
+        });
+      }
+    }
+
+    // 新的一周
+    function generateNew() {
+      if (confirm('开始新的一周？清除所有记录。')) {
+        resetChecks();
+        // 重置日期
+        document.querySelectorAll('.week-badge span').forEach(span => {
+          if (span.textContent.includes('周')) {
+            const currentWeek = parseInt(span.textContent.replace(/[^0-9]/g, '')) || 1;
+            span.textContent = '  第 ' + (currentWeek + 1) + ' 周  ';
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>

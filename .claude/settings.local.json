@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd:*)",
+      "WebSearch",
+      "Bash(python3:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(brew search:*)",
+      "Bash(brew info:*)",
+      "Bash(npm:*)",
+      "Bash(obsidian:*)",
+      "Bash(/opt/homebrew/lib/node_modules/obsidian-cli/bin/obsidian-cli.js --help)",
+      "Bash(ls:*)",
+      "Bash(perl:*)",
+      "Bash(awk:*)",
+      "Bash(curl:*)",
+      "Bash(/tmp/fix.js:*)",
+      "Bash(node:*)",
+      "Bash(cp:*)",
+      "Bash(sed:*)"
+    ]
+  }
+}
